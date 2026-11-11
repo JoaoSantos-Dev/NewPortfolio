@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#141d28" />
+    <title>Artigo | Blog de João Ricardo</title>
+    <meta name="description" content="Artigos e devlogs sobre desenvolvimento de jogos, Unity, C# e sistemas de gameplay." />
+    <meta name="robots" content="noindex, follow" />
+    
+    <meta property="og:site_name" content="João Ricardo" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Artigo | Blog de João Ricardo" />
+    <meta property="og:description" content="Artigos e devlogs sobre desenvolvimento de jogos, Unity, C# e sistemas de gameplay." />
+    <meta property="og:image" content="https://joaoricardo.dev/assets/images/mercado-de-bairro/banner.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="../assets/fonts/Barlow-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../assets/fonts/BarlowCondensed-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../assets/css/tokens.css" />
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+    <link rel="stylesheet" href="css/blog.css" />
+    <script type="module" src="js/post.js"></script>
+</head>
+<body>
+    <a class="skip-link" href="#main-content" data-i18n="skipLink">Ir para o conteúdo</a>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="../#intro">João Ricardo</a>
+            <nav class="main-nav" aria-label="Navegação principal" data-i18n-label="navLabel">
+                <a href="../#projects" data-i18n="navProjects">Projetos</a>
+                <a href="../#about" data-i18n="navAbout">Sobre</a>
+                <a href="../#tools" data-i18n="navTools">Ferramentas</a>
+                <a href="./" aria-current="page" class="active" data-i18n="navBlog">Blog</a>
+            </nav>
+            <div class="header-actions">
+                <div class="lang-switch" role="group" aria-label="Selecionar idioma" data-i18n-label="languageLabel">
+                    <button type="button" data-lang-option="pt" aria-pressed="true">PT</button>
+                    <span aria-hidden="true">/</span>
+                    <button type="button" data-lang-option="en" aria-pressed="false">EN</button>
+                </div>
+                <a class="header-contact" href="mailto:joaodsantos.dev@gmail.com">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 6 9 7 9-7"/></svg>
+                    <span data-i18n="contact">Vamos conversar</span>
+                </a>
+            </div>
+        </div>
+    </header>
+    <main class="page-content blog-page article-page" id="main-content">
+        <a class="article-back" href="./" data-i18n="backBlog">Todas as publicações</a>
+        <p id="postStatus" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+        <section class="feed-state js-loading" id="postState" aria-labelledby="postStateTitle">
+            <h1 id="postStateTitle">Carregando artigo</h1>
+            <p id="postStateText">Preparando a leitura.</p>
+            <button class="button button-secondary" id="retryPost" type="button" data-i18n="retry" hidden>Tentar novamente</button>
+        </section>
+        <article id="article" aria-labelledby="articleTitle" aria-busy="true" hidden>
+            <header class="article-header">
+                <p class="project-eyebrow" id="articleCategory"></p>
+                <h1 id="articleTitle"></h1>
+                <p class="article-excerpt" id="articleExcerpt"></p>
+                <div class="article-byline"><span data-i18n="author">Por João Ricardo</span><time id="articleDate"></time><span id="articleUpdated" hidden></span></div>
+                <div class="tags" id="articleTags"></div>
+            </header>
+            <div id="articleCover" hidden></div>
+            <div class="article-content" id="articleContent"></div>
+        </article>
+        <noscript><style>.js-loading { display: none; }</style><p class="feed-state">Ative o JavaScript para carregar este artigo.</p></noscript>
+    </main>
+</body>
+</html>

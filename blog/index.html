@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#141d28" />
+    <title>Blog | João Ricardo — Game Development</title>
+    <meta name="description" content="Devlogs, Unity e C#, sistemas de gameplay e experimentos no desenvolvimento de jogos de João Ricardo." />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://joaoricardo.dev/blog/" />
+    <meta property="og:site_name" content="João Ricardo" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Blog | João Ricardo — Game Development" />
+    <meta property="og:description" content="Devlogs, Unity e C#, sistemas de gameplay e experimentos no desenvolvimento de jogos de João Ricardo." />
+    <meta property="og:image" content="https://joaoricardo.dev/assets/images/mercado-de-bairro/banner.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="../assets/fonts/Barlow-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../assets/fonts/BarlowCondensed-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../assets/css/tokens.css" />
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+    <link rel="stylesheet" href="css/blog.css" />
+    <script type="module" src="js/blog.js"></script>
+</head>
+<body>
+    <a class="skip-link" href="#main-content" data-i18n="skipLink">Ir para o conteúdo</a>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="../#intro">João Ricardo</a>
+            <nav class="main-nav" aria-label="Navegação principal" data-i18n-label="navLabel">
+                <a href="../#projects" data-i18n="navProjects">Projetos</a>
+                <a href="../#about" data-i18n="navAbout">Sobre</a>
+                <a href="../#tools" data-i18n="navTools">Ferramentas</a>
+                <a href="./" aria-current="page" class="active" data-i18n="navBlog">Blog</a>
+            </nav>
+            <div class="header-actions">
+                <div class="lang-switch" role="group" aria-label="Selecionar idioma" data-i18n-label="languageLabel">
+                    <button type="button" data-lang-option="pt" aria-pressed="true">PT</button>
+                    <span aria-hidden="true">/</span>
+                    <button type="button" data-lang-option="en" aria-pressed="false">EN</button>
+                </div>
+                <a class="header-contact" href="mailto:joaodsantos.dev@gmail.com">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 6 9 7 9-7"/></svg>
+                    <span data-i18n="contact">Vamos conversar</span>
+                </a>
+            </div>
+        </div>
+    </header>
+    <main class="page-content blog-page" id="main-content">
+        <header class="blog-intro">
+            <p class="project-eyebrow" data-i18n="blogBy">Blog de João Ricardo</p>
+            <h1 data-i18n="blogIntro">Bastidores do código e dos jogos.</h1>
+            <p data-i18n="blogLead">Devlogs, sistemas de gameplay e o que aprendo desenvolvendo.</p>
+        </header>
+        <section aria-labelledby="posts-heading">
+            <div class="publications-toolbar">
+                <h2 id="posts-heading" data-i18n="postsHeading">Publicações</h2>
+                <div class="category-filter">
+                    <label for="categoryFilter" data-i18n="categoryLabel">Categoria</label>
+                    <select id="categoryFilter" aria-controls="postsGrid">
+                        <option value="" data-i18n="allCategories">Todas as categorias</option>
+                        <option value="gamedev" data-i18n="gamedev">Game Development</option>
+                        <option value="devlog" data-i18n="devlog">Devlogs</option>
+                        <option value="gameplay" data-i18n="gameplay">Gameplay Programming</option>
+                        <option value="ai" data-i18n="ai">IA aplicada a jogos</option>
+                        <option value="architecture" data-i18n="architecture">Arquitetura &amp; otimização</option>
+                    </select>
+                </div>
+            </div>
+            <p id="feedStatus" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+            <div class="feed-state js-loading" id="feedState">
+                <h2 id="stateTitle">Carregando publicações</h2>
+                <p id="stateText">Buscando os artigos mais recentes.</p>
+                <button class="button button-secondary" id="retryPosts" type="button" data-i18n="retry" hidden>Tentar novamente</button>
+            </div>
+            <ul class="posts-grid" id="postsGrid" aria-labelledby="posts-heading" aria-busy="true" hidden></ul>
+            <div class="load-more-row"><button class="button button-secondary" id="loadMore" type="button" data-i18n="loadMore" hidden>Carregar mais</button></div>
+            <noscript><style>.js-loading { display: none; }</style><p class="feed-state">Ative o JavaScript para carregar as publicações do blog.</p></noscript>
+        </section>
+    </main>
+</body>
+</html>

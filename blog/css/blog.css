@@ -1,0 +1,68 @@
+.blog-page { padding-top: var(--space-10); }
+.blog-intro { max-width: 45rem; padding-bottom: var(--space-10); }
+.blog-intro h1 { margin-block: var(--space-2) var(--space-4); font-family: var(--display); font-size: clamp(2.75rem, 6vw, 4.5rem); font-weight: 600; line-height: 1.05; }
+.blog-intro > p { color: var(--muted); font-size: var(--font-lg); line-height: 1.6; }
+.blog-intro .project-eyebrow { color: var(--cyan); font-size: var(--font-sm); }
+.publications-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-4); margin-bottom: var(--space-6); padding-block: var(--space-5); border-block: var(--border-width) solid var(--line); }
+.publications-toolbar h2 { font-family: var(--display); font-size: var(--font-2xl); font-weight: 600; }
+.category-filter { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-3); font-size: var(--font-sm); }
+.category-filter label { color: var(--muted); }
+.category-filter select { min-height: var(--control-height); max-width: 100%; padding: var(--space-2) var(--space-3); border: var(--border-width) solid var(--line-hover); border-radius: var(--radius-small); font: inherit; background: var(--panel); color: var(--text); cursor: pointer; }
+.category-filter select:disabled { cursor: wait; }
+.posts-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); margin: 0; padding: 0; list-style: none; }
+.posts-grid > li { min-width: 0; }
+.post-card { height: 100%; border: var(--border-width) solid var(--card-border); background: var(--card-bg); transition: border-color var(--duration-fast), background-color var(--duration-fast); }
+.post-card:hover, .post-card:focus-within { background: var(--panel-hover); border-color: var(--line-hover); }
+.post-cover { aspect-ratio: 16 / 9; overflow: hidden; background: var(--panel-deep); display: grid; place-items: center; }
+.post-cover img { width: 100%; height: 100%; object-fit: cover; }
+.cover-fallback { padding: var(--space-5); color: var(--muted); font-size: var(--font-sm); }
+.post-card-content { padding: var(--card-padding); }
+.post-meta { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: var(--space-2); color: var(--muted); font-size: var(--font-xs); line-height: 1.5; }
+.post-category { color: var(--cyan); }
+.post-card h3 { margin-top: var(--space-3); font-family: var(--display); font-size: 1.75rem; font-weight: 600; line-height: 1.2; overflow-wrap: anywhere; }
+.post-card h3 a { display: inline-block; min-height: var(--control-height); }
+.post-card h3 a:hover { color: var(--cyan); }
+.post-excerpt { margin-top: var(--space-3); color: var(--muted); font-size: var(--font-base); line-height: 1.6; overflow-wrap: anywhere; }
+.post-card .tags { margin-top: var(--space-5); }
+.feed-state { padding: var(--space-12) var(--space-8); border: var(--border-width) solid var(--line); background: var(--panel-deep); }
+.feed-state h1, .feed-state h2 { font-family: var(--display); font-size: var(--font-2xl); font-weight: 600; line-height: 1.2; }
+.feed-state p { max-width: 40rem; margin-top: var(--space-4); color: var(--muted); font-size: var(--font-base); line-height: 1.6; }
+.feed-state .button { margin-top: var(--space-6); }
+.load-more-row { margin-top: var(--space-8); text-align: center; }
+.feed-status { min-height: 1.5em; margin-top: var(--space-4); color: var(--muted); font-size: var(--font-sm); }
+.article-page { max-width: 56rem; padding-bottom: var(--space-12); }
+.article-back { display: inline-flex; align-items: center; min-height: var(--control-height); margin-bottom: var(--space-6); color: var(--cyan); font-size: var(--font-sm); }
+.article-back:hover { color: var(--link-hover); }
+.article-header { padding-bottom: var(--space-6); }
+.article-header h1 { margin-block: var(--space-4); font-family: var(--display); font-size: clamp(2.5rem, 6vw, 4rem); font-weight: 600; line-height: 1.05; overflow-wrap: anywhere; }
+.article-excerpt { color: var(--muted); font-size: var(--font-lg); line-height: 1.6; }
+.article-byline { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2) var(--space-4); margin-top: var(--space-5); color: var(--muted); font-size: var(--font-sm); }
+.article-header .tags { margin-top: var(--space-4); }
+.article-cover-image { aspect-ratio: 16 / 9; display: grid; place-items: center; overflow: hidden; background: var(--panel); border: var(--border-width) solid var(--line); }
+.article-cover-image img { width: 100%; height: 100%; object-fit: cover; }
+.article-content { max-width: 72ch; padding-top: var(--space-6); font-size: var(--font-lg); line-height: 1.8; overflow-wrap: anywhere; }
+.article-content > * + * { margin-top: var(--space-5); }
+.article-content h2, .article-content h3, .article-content h4 { margin-top: var(--space-8); color: var(--text); font-family: var(--display); font-weight: 600; line-height: 1.2; }
+.article-content h2 { font-size: var(--font-2xl); }
+.article-content h3 { font-size: 1.75rem; }
+.article-content h4 { font-size: var(--font-xl); }
+.article-content p, .article-content li { color: var(--muted); }
+.article-content li + li { margin-top: var(--space-2); }
+.article-content a { color: var(--cyan); text-decoration: underline; text-underline-offset: .2em; }
+.article-content a:hover { color: var(--link-hover); }
+.article-content pre { padding: var(--space-5); background: var(--panel-deep); border: var(--border-width) solid var(--line); white-space: pre-wrap; tab-size: 4; overflow-wrap: anywhere; }
+.article-content code { padding: .12em .3em; background: var(--panel); color: var(--text); font-family: var(--font-code); font-size: .85em; }
+.article-content pre code { padding: 0; background: none; }
+.article-content blockquote { margin-inline: 0; padding-left: var(--space-5); border-left: 3px solid var(--line-hover); color: var(--muted); }
+@media (max-width: 1000px) { .posts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+    .blog-page { padding-top: var(--space-8); }
+    .blog-intro { padding-bottom: var(--space-6); }
+    .publications-toolbar { align-items: stretch; }
+    .category-filter { width: 100%; }
+    .category-filter select { flex: 1; min-width: 0; }
+    .posts-grid { grid-template-columns: 1fr; }
+    .feed-state { padding: var(--space-8) var(--space-5); }
+    .article-content { font-size: var(--font-base); }
+}
+.blog-intro h1 { text-wrap: balance; }

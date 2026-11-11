@@ -1,0 +1,14 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Queries must also constrain status == 'published'. Rules are not filters.
+    match /posts/{postId} {
+      allow get, list: if resource.data.status == 'published';
+      // Authors publish using Firebase Console / trusted IAM access, not the public site.
+      allow create, update, delete: if false;
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
