@@ -110,6 +110,14 @@ with sync_playwright() as p:
     home.reload(wait_until='networkidle')
     assert home.locator('html').get_attribute('lang')=='en'
     home.locator('[data-lang-option="pt"]').click()
+    # index.html is the only source of Portuguese: after load (even with EN saved) and after EN -> PT, every text must match the file.
+    mismatches=home.evaluate("""async()=>{
+        const source=new DOMParser().parseFromString(await (await fetch('/index.html')).text(),'text/html');
+        const clean=(t)=>t.replace(/\\s+/g,' ').trim();
+        return [...source.querySelectorAll('[data-i18n]')].map((el)=>[el.dataset.i18n,clean(el.textContent)])
+            .filter(([key,text])=>clean(document.querySelector(`[data-i18n="${key}"]`).textContent)!==text);
+    }""")
+    assert not mismatches,('Portuguese text differs from index.html',mismatches)
     home.evaluate('window.scrollTo(0,0)')
     responsive(home,'portfolio')
     assert home.locator('script[type="application/ld+json"]').count()==1

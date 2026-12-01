@@ -9,6 +9,8 @@ try {
     if (saved === 'pt' || saved === 'en') language = saved;
 } catch { /* The site remains usable with storage disabled. */ }
 
+// Keys translated here for every page; page scripts leave them alone.
+export const SHARED_KEYS = new Set(Object.keys(COMMON.pt));
 export const getLanguage = () => language;
 export function applyTranslations(copy, scope = document) {
     scope.querySelectorAll('[data-i18n]').forEach((element) => {
