@@ -16,7 +16,6 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="../assets/fonts/Barlow-Regular.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="../assets/fonts/BarlowCondensed-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="../assets/css/tokens.css" />
     <link rel="stylesheet" href="../assets/css/styles.css" />
     <link rel="stylesheet" href="css/blog.css" />
@@ -26,11 +25,11 @@
     <a class="skip-link" href="#main-content" data-i18n="skipLink">Ir para o conteúdo</a>
     <header class="site-header">
         <div class="header-inner">
-            <a class="brand" href="../#intro">João Ricardo</a>
+            <a class="brand" href="../">João Ricardo</a>
             <nav class="main-nav" aria-label="Navegação principal" data-i18n-label="navLabel">
                 <a href="../#projects" data-i18n="navProjects">Projetos</a>
+                <a href="../#work" data-i18n="navWork">Trabalhe comigo</a>
                 <a href="../#about" data-i18n="navAbout">Sobre</a>
-                <a href="../#tools" data-i18n="navTools">Ferramentas</a>
                 <a href="./" aria-current="page" class="active" data-i18n="navBlog">Blog</a>
             </nav>
             <div class="header-actions">
@@ -39,10 +38,6 @@
                     <span aria-hidden="true">/</span>
                     <button type="button" data-lang-option="en" aria-pressed="false">EN</button>
                 </div>
-                <a class="header-contact" href="mailto:joaodsantos.dev@gmail.com">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 6 9 7 9-7"/></svg>
-                    <span data-i18n="contact">Vamos conversar</span>
-                </a>
             </div>
         </div>
     </header>
@@ -55,6 +50,7 @@
         <section aria-labelledby="posts-heading">
             <div class="publications-toolbar">
                 <h2 id="posts-heading" data-i18n="postsHeading">Publicações</h2>
+                <a class="editor-entry" href="editor.html" data-i18n="editorLink">Escrever</a>
                 <div class="category-filter">
                     <label for="categoryFilter" data-i18n="categoryLabel">Categoria</label>
                     <select id="categoryFilter" aria-controls="postsGrid">

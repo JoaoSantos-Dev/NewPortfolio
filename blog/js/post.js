@@ -1,5 +1,6 @@
+import { renderContent } from './content.js';
 import { onLanguageChange, updateMetadata, safeURL } from '../../assets/js/site.js';
-import { copy, translateBlog, categoryLabel, formatDate, cover, renderMarkdown, element, withTimeout } from './ui.js';
+import { copy, translateBlog, categoryLabel, formatDate, cover, element, withTimeout } from './ui.js';
 const article = document.getElementById('article');
 const statePanel = document.getElementById('postState');
 const stateTitle = document.getElementById('postStateTitle');
@@ -38,7 +39,7 @@ function render() {
     const image = document.getElementById('articleCover');
     image.hidden = !safeURL(post.coverImage, { image: true });
     image.replaceChildren(...(image.hidden ? [] : [cover(post, 'article-cover-image')]));
-    renderMarkdown(post.content, document.getElementById('articleContent'));
+    renderContent(post, document.getElementById('articleContent'));
     const url = new URL('https://joaoricardo.dev/blog/post.html');
     url.searchParams.set('slug', post.slug);
     const coverURL = safeURL(post.coverImage, { image: true, base: 'https://joaoricardo.dev/blog/' });

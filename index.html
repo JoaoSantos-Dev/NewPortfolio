@@ -1,36 +1,41 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#141d28" />
-    <title>João Ricardo | Game Developer · Unity e C#</title>
-    <meta name="description" content="João Ricardo, desenvolvedor independente de jogos com Unity e C#. Gameplay, inteligência artificial e sistemas de jogo. Conheça meus projetos." />
+    <meta name="theme-color" content="#f6f8fa" />
+    <title>João Ricardo, desenvolvedor de jogos e professor</title>
+    <meta name="description"
+        content="Faço jogos em Unity e ensino gente a fazer os seus. Curso, canal Dever GameDev, Radar GameDev e meus jogos." />
     <link rel="canonical" href="https://joaoricardo.dev/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="João Ricardo" />
-    <meta property="og:title" content="João Ricardo | Game Developer · Unity e C#" />
-    <meta property="og:description" content="Desenvolvimento independente de jogos, gameplay e sistemas em Unity e C#. Conheça meus projetos e devlogs." />
+    <meta property="og:title" content="João Ricardo, desenvolvedor de jogos e professor" />
+    <meta property="og:description" content="Curso, canal, jogos e ferramentas para quem quer criar jogos." />
     <meta property="og:url" content="https://joaoricardo.dev/" />
     <meta property="og:image" content="https://joaoricardo.dev/assets/images/mercado-de-bairro/banner.webp" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"João Ricardo","url":"https://joaoricardo.dev/","jobTitle":"Game Developer","knowsAbout":["Unity","C#","Gameplay Programming"],"sameAs":["https://github.com/JoaoSantos-Dev","https://www.linkedin.com/in/jo%C3%A3o-d-santos/","https://joaosantos-dev.itch.io/"]}</script>
+    <script
+        type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"João Ricardo","url":"https://joaoricardo.dev/","jobTitle":"Game Developer","knowsAbout":["Unity","C#","Gameplay Programming","Game Development Education"],"alumniOf":{"@type":"CollegeOrUniversity","name":"Instituto Federal Catarinense"},"sameAs":["https://www.youtube.com/@DeverGameDev","https://devercore.com/","https://www.instagram.com/joao.d_santos/","https://github.com/JoaoSantos-Dev","https://www.linkedin.com/in/jo%C3%A3o-d-santos/","https://joaosantos-dev.itch.io/"]}</script>
     <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="assets/fonts/Barlow-Regular.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="assets/fonts/BarlowCondensed-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/Barlow-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="assets/css/tokens.css" />
     <link rel="stylesheet" href="assets/css/styles.css" />
+    <link rel="stylesheet" href="assets/css/home.css" />
     <script type="module" src="assets/js/script.js"></script>
+    <script type="module" src="assets/js/ripple.js"></script>
 </head>
-<body>
+
+<body class="home">
     <a class="skip-link" href="#main-content" data-i18n="skipLink">Ir para o conteúdo</a>
     <header class="site-header">
         <div class="header-inner">
-            <a class="brand" href="#intro">João Ricardo</a>
             <nav class="main-nav" aria-label="Navegação principal" data-i18n-label="navLabel">
                 <a href="#projects" data-nav-link data-i18n="navProjects">Projetos</a>
+                <a href="#work" data-nav-link data-i18n="navWork">Trabalhe comigo</a>
                 <a href="#about" data-nav-link data-i18n="navAbout">Sobre</a>
-                <a href="#tools" data-nav-link data-i18n="navTools">Ferramentas</a>
                 <a href="blog/" data-i18n="navBlog">Blog</a>
             </nav>
             <div class="header-actions">
@@ -39,144 +44,184 @@
                     <span aria-hidden="true">/</span>
                     <button type="button" data-lang-option="en" aria-pressed="false">EN</button>
                 </div>
-                <a class="header-contact" href="mailto:joaodsantos.dev@gmail.com">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 6 9 7 9-7"/></svg>
-                    <span data-i18n="contact">Vamos conversar</span>
-                </a>
             </div>
         </div>
     </header>
     <main class="page-content" id="main-content">
-        <section class="profile" id="intro" aria-labelledby="profile-title">
-            <div class="profile-copy">
-                <p class="profile-role" data-i18n="profileRole">Game Developer | Gameplay Systems | Unity/C#</p>
-                <h1 id="profile-title">João Ricardo</h1>
-                <p class="profile-bio" data-i18n="bio">Meu foco está nos sistemas que fazem um jogo funcionar: IA, combate, movimentação e interações. Desenvolvo meus próprios jogos com Unity e C#.</p>
-                <div class="profile-actions">
-                    <a class="button button-primary" href="#projects" data-i18n="viewProjects">Ver meus projetos</a>
-                    <a class="text-link" href="mailto:joaodsantos.dev@gmail.com" data-i18n="heroContact">Entrar em contato</a>
+        <section class="hub" id="links" aria-labelledby="intro-title">
+            <div class="hub-head">
+                <img class="avatar" src="assets/images/profile/avatar.webp" alt="Foto de João Ricardo" width="144"
+                    height="144" fetchpriority="high" data-i18n-alt="avatarAlt" />
+                <div>
+                    <h1 id="intro-title">João Ricardo</h1>
+                    <p class="hub-role" data-i18n="role">Desenvolvedor de jogos e professor</p>
+                    <ul class="social" aria-label="Redes" data-i18n-label="socialLabel">
+                        <li><a href="https://www.youtube.com/@DeverGameDev" target="_blank" rel="noopener noreferrer"
+                                aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path
+                                        d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.75 15.1V8.9L15.5 12Z" />
+                                </svg></a></li>
+                        <li><a href="https://www.instagram.com/joao.d_santos/" target="_blank" rel="noopener noreferrer"
+                                aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path
+                                        d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3c1.2-.1 1.6-.1 4.8-.1Zm0 4.8a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4Zm5.2-9.6a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4Z" />
+                                </svg></a></li>
+                        <li><a href="https://www.linkedin.com/in/jo%C3%A3o-d-santos/" target="_blank"
+                                rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg
+                                    viewBox="0 0 24 24" aria-hidden="true">
+                                    <path
+                                        d="M20.4 2H3.6A1.6 1.6 0 0 0 2 3.6v16.8A1.6 1.6 0 0 0 3.6 22h16.8a1.6 1.6 0 0 0 1.6-1.6V3.6A1.6 1.6 0 0 0 20.4 2ZM8 19H5V9.5h3ZM6.5 8.2a1.75 1.75 0 1 1 0-3.5 1.75 1.75 0 0 1 0 3.5ZM19 19h-3v-4.6c0-1.1 0-2.5-1.5-2.5s-1.8 1.2-1.8 2.4V19h-3V9.5h2.9v1.3a3.2 3.2 0 0 1 2.9-1.6c3 0 3.6 2 3.6 4.6Z" />
+                                </svg></a></li>
+                        <li><a href="https://github.com/JoaoSantos-Dev" target="_blank" rel="noopener noreferrer"
+                                aria-label="GitHub" title="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true">
+                                    <path
+                                        d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z" />
+                                </svg></a></li>
+                    </ul>
                 </div>
-                <div class="profile-links" aria-label="Redes profissionais" data-i18n-label="socialLabel">
-                    <a href="https://github.com/JoaoSantos-Dev" target="_blank" rel="noopener noreferrer">GitHub</a>
-                    <a href="https://www.linkedin.com/in/jo%C3%A3o-d-santos/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                    <a href="https://joaosantos-dev.itch.io/" target="_blank" rel="noopener noreferrer">itch.io</a>
-                </div>
             </div>
-            <div class="hero-media">
-                <a class="hero-video-link" href="https://www.youtube.com/watch?v=OXkWWwrN_L4" target="_blank" rel="noopener noreferrer" data-video-trigger>
-                    <img src="assets/images/mercado-de-bairro/devlog-poster.webp" alt="Miniatura do devlog de Mercado de Bairro com uma cena do mercadinho" width="480" height="360" fetchpriority="high" data-i18n-alt="heroMediaAlt" />
-                    <span class="hero-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 11 7-11 7Z"/></svg><span data-i18n="heroVideo">Assistir ao devlog</span></span>
-                </a>
-                <div class="hero-video-slot" data-video-slot hidden></div>
-                <button class="video-close" type="button" data-video-close hidden aria-label="Fechar vídeo" data-i18n-label="closeVideo">×</button>
-                <p class="hero-media-caption" data-i18n="heroCaption">Mercado de Bairro — gameplay e desenvolvimento, devlog #01.</p>
-            </div>
-        </section>
 
-        <section class="tools-section" id="tools" data-reading-section aria-labelledby="tools-heading">
-            <h2 id="tools-heading" data-i18n="toolsHeading">Ferramentas de trabalho</h2>
-            <ul class="tool-list">
-                <li><img src="assets/icons/tools/csharp.svg" alt="" width="28" height="28" /><div><h3>C#</h3><p data-i18n="toolCsharp">Programação</p></div></li>
-                <li><img src="assets/icons/tools/unity.svg" alt="" width="28" height="28" /><div><h3>Unity3D</h3><p data-i18n="toolUnity">Gameplay &amp; protótipos</p></div></li>
-                <li><img src="assets/icons/tools/blender.svg" alt="" width="28" height="28" /><div><h3>Blender</h3><p data-i18n="toolBlender">Modelagem 3D</p></div></li>
-                <li><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="8" y="8" width="16" height="16" rx="2"/><path d="M12 3v5m8-5v5M12 24v5m8-5v5M3 12h5m-5 8h5m16-8h5m-5 8h5"/><path d="M13 13h6v6h-6z"/></svg><div><h3 data-i18n="aiLabel">I.A.</h3><p data-i18n="toolAi">Pesquisa &amp; criação</p></div></li>
-                <li><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="5" width="26" height="22" rx="2"/><path d="m9 12 5 4-5 4m9 0h5"/></svg><div><h3>Codex</h3><p data-i18n="toolCodex">Apoio ao desenvolvimento</p></div></li>
-                <li><img src="assets/icons/tools/git.svg" alt="" width="28" height="28" /><div><h3>Git</h3><p data-i18n="toolGit">Versionamento</p></div></li>
-            </ul>
-        </section>
-
-        <section id="projects" data-reading-section class="projects-section" aria-labelledby="featured-heading">
-            <div class="section-heading">
-                <h2 id="featured-heading" data-i18n="featuredHeading">Projetos selecionados</h2>
-                <a class="collection-link" href="https://joaosantos-dev.itch.io/" target="_blank" rel="noopener noreferrer"><span data-i18n="allGames">Mais jogos no itch.io</span><span aria-hidden="true">↗</span></a>
-            </div>
-            <article class="featured-project">
-                <a class="featured-art" href="https://joaosantos-dev.itch.io/mercadodebairro" target="_blank" rel="noopener noreferrer" aria-label="Mercado de Bairro no itch.io">
-                    <img src="assets/images/mercado-de-bairro/banner.webp" alt="Arte de capa de Mercado de Bairro: um mercadinho brasileiro" width="1672" height="941" loading="lazy" data-i18n-alt="featuredAlt" />
-                    <span class="art-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 11 7-11 7Z"/></svg><span data-i18n="exploreProject">Conhecer o jogo</span></span>
-                </a>
-                <div class="featured-info">
-                    <div><p class="project-eyebrow" data-i18n="originalGame">Jogo autoral / Simulação</p><h3>Mercado de Bairro</h3></div>
-                    <p class="featured-description" data-i18n="featuredDescription">Um simulador de mercadinho brasileiro, em primeira pessoa. Economia, estoque e clientes em uma rotina de bairro.</p>
-                    <dl class="feature-facts"><div><dt data-i18n="myRole">Meu papel</dt><dd data-i18n="featuredRole">Desenvolvimento &amp; sistemas de gameplay</dd></div><div><dt data-i18n="systemsLabel">Sistemas</dt><dd data-i18n="featuredSystems">Economia, estoque e clientes</dd></div></dl>
-                    <div class="tags"><span>Unity</span><span>C#</span><span data-i18n="simulation">Simulação</span></div>
-                    <div class="featured-actions">
-                        <a class="button button-primary" href="https://joaosantos-dev.itch.io/mercadodebairro" target="_blank" rel="noopener noreferrer"><span data-i18n="viewItch">Ver no itch.io</span><span aria-hidden="true">↗</span></a>
-                        <button class="button button-secondary" type="button" data-project-details="market" aria-haspopup="dialog" data-i18n="behindGameplay">Por trás do gameplay</button>
-                        <a class="devlog-link" href="https://www.youtube.com/watch?v=OXkWWwrN_L4" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 11 7-11 7Z"/></svg><span>Devlog</span></a>
+            <h2 class="sr-only" data-i18n="linksHeading">Meus produtos e links</h2>
+            <!-- Para adicionar um produto: copie um <li>, troque link, imagem e textos. -->
+            <ul class="links">
+                <li>
+                    <a class="link-card link-card-featured" href="https://devercore.com/" target="_blank"
+                        rel="noopener noreferrer">
+                        <img class="link-thumb link-thumb-logo" src="assets/images/thumbs/dever.svg" alt="" width="64"
+                            height="64" />
+                        <span class="link-text"><strong data-i18n="courseTitle">Curso Dever GameDev</strong><span
+                                data-i18n="courseText">Aprenda a criar seus jogos</span></span>
+                    </a>
+                </li>
+                <li>
+                    <a class="link-card" href="https://www.youtube.com/@DeverGameDev" target="_blank"
+                        rel="noopener noreferrer">
+                        <img class="link-thumb" src="assets/images/thumbs/youtube.webp" alt="" width="64" height="64" />
+                        <span class="link-text"><strong data-i18n="youtubeTitle">Canal no YouTube</strong><span
+                                data-i18n="youtubeText">Vídeos sobre fazer jogos</span></span>
+                    </a>
+                </li>
+                <li>
+                    <a class="link-card" href="radar/">
+                        <img class="link-thumb" src="assets/images/thumbs/radar.webp" alt="" width="64" height="64" />
+                        <span class="link-text"><strong>Radar GameDev</strong><span data-i18n="radarText">Gratuito, para
+                                achar seu caminho nos games</span></span>
+                    </a>
+                </li>
+                <li>
+                    <a class="link-card" href="https://joaosantos-dev.itch.io/mercadodebairro" target="_blank"
+                        rel="noopener noreferrer">
+                        <img class="link-thumb" src="assets/images/thumbs/mercado.webp" alt="" width="64" height="64" />
+                        <span class="link-text"><strong>Mercado de Bairro</strong><span data-i18n="marketText">Meu jogo,
+                                em desenvolvimento</span></span>
+                    </a>
+                </li>
+                <li>
+                    <a class="link-card" href="https://joaosantos-dev.itch.io/" target="_blank"
+                        rel="noopener noreferrer">
+                        <img class="link-thumb link-thumb-start" src="assets/images/rome-of-the-dead/capsule.svg" alt=""
+                            width="64" height="64" />
+                        <span class="link-text"><strong data-i18n="itchTitle">Jogos no itch.io</strong><span
+                                data-i18n="itchText">Para jogar ou baixar</span></span>
+                    </a>
+                </li>
+                <li>
+                    <div class="link-card link-card-soon">
+                        <span class="link-thumb link-thumb-soon" aria-hidden="true">+</span>
+                        <span class="link-text"><strong data-i18n="soonTitle">Em breve</strong><span
+                                data-i18n="soonText">Curso de divulgação e asset packs para Unity</span></span>
                     </div>
+                </li>
+            </ul>
+
+            <div class="hub-more">
+                <p class="hub-intro" data-i18n="intro">Faço jogos em Unity e ensino a galera a fazer os seus. Sou
+                    professor em Florianópolis e mantenho o canal Dever GameDev.</p>
+            </div>
+        </section>
+
+        <section class="section" id="projects" data-reading-section aria-labelledby="projects-heading">
+            <h2 id="projects-heading" data-i18n="projectsHeading">Projetos</h2>
+            <article class="project-card">
+                <img src="assets/images/mercado-de-bairro/banner.webp" alt="" width="1672" height="941"
+                    loading="lazy" />
+                <div>
+                    <h3>Mercado de Bairro</h3>
+                    <p data-i18n="marketDescription">Um simulador de mercadinho brasileiro em primeira pessoa. Programei
+                        a economia, o estoque e o comportamento dos clientes.</p>
+                    <p class="project-links"><a href="https://joaosantos-dev.itch.io/mercadodebairro" target="_blank"
+                            rel="noopener noreferrer" data-i18n="seeItch">Ver no itch.io</a> <a
+                            href="https://www.youtube.com/watch?v=OXkWWwrN_L4" target="_blank" rel="noopener noreferrer"
+                            data-i18n="watchDevlog">Assistir ao devlog</a></p>
                 </div>
             </article>
-            <div class="section-heading collection-heading">
-                <h2 id="collection-heading" data-i18n="collectionHeading">Mais projetos</h2>
-            </div>
-            <div class="projects-grid" aria-labelledby="collection-heading">
-                <article class="project-card" id="project-rome">
-                    <a class="card-art" href="https://joaosantos-dev.itch.io/rome-the-dead" target="_blank" rel="noopener noreferrer" aria-label="Acessar ROME OF THE DEAD" data-project-access="rome">
-                        <img src="assets/images/rome-of-the-dead/capsule.svg" alt="ROME OF THE DEAD" width="800" height="450" loading="lazy" /><span class="card-open" aria-hidden="true">↗</span>
-                    </a>
-                    <div class="card-content">
-                        <p class="project-eyebrow" data-i18n="romeCategory">Ação &amp; sobrevivência / Protótipo</p><h3>ROME OF THE DEAD</h3>
-                        <p class="card-description" data-i18n="romeDescription">Roma antiga, hordas de mortos-vivos e combate em terceira pessoa. Desenvolvimento assistido por IA.</p>
-                        <div class="tags"><span>Unity</span><span>C#</span><span data-i18n="thirdPerson">Terceira pessoa</span></div>
-                        <div class="card-actions"><a href="https://joaosantos-dev.itch.io/rome-the-dead" target="_blank" rel="noopener noreferrer" data-i18n="openGame">Ver no itch.io</a><button type="button" data-project-details="rome" aria-haspopup="dialog"><span data-i18n="details">Detalhes</span><span aria-hidden="true">+</span></button></div>
-                    </div>
-                </article>
-                <article class="project-card" id="project-arena">
-                    <a class="card-art" href="saep/" aria-label="Acessar Arena SAEP" data-project-access="arena">
-                        <img src="assets/images/arena-saep/wallpaper.webp" alt="Arena SAEP" width="1672" height="941" loading="lazy" /><span class="card-open" aria-hidden="true">↗</span>
-                    </a>
-                    <div class="card-content">
-                        <p class="project-eyebrow" data-i18n="arenaCategory">Experiência gamificada</p><h3>Arena SAEP</h3>
-                        <p class="card-description" data-i18n="arenaDescription">Revisão que vira desafio. Missões, progressão e competição entre turmas.</p>
-                        <div class="tags"><span>Game Systems</span><span data-i18n="education">Educação</span></div>
-                        <div class="card-actions"><a href="saep/" data-i18n="openProject">Acessar projeto</a><button type="button" data-project-details="arena" aria-haspopup="dialog"><span data-i18n="details">Detalhes</span><span aria-hidden="true">+</span></button></div>
-                    </div>
-                </article>
-                <article class="project-card" id="project-radar">
-                    <a class="card-art" href="radar/" aria-label="Acessar Radar GameDev" data-project-access="radar">
-                        <img src="assets/images/Radar Gamedev/Wallpaper.webp" alt="Radar GameDev" width="1672" height="941" loading="lazy" /><span class="card-open" aria-hidden="true">↗</span>
-                    </a>
-                    <div class="card-content">
-                        <p class="project-eyebrow" data-i18n="radarCategory">Ferramenta &amp; curadoria</p><h3>Radar GameDev</h3>
-                        <p class="card-description" data-i18n="radarDescription">Empresas, profissionais e portfólios para encontrar seu caminho nos games.</p>
-                        <div class="tags"><span>Web</span><span data-i18n="curation">Curadoria</span></div>
-                        <div class="card-actions"><a href="radar/" data-i18n="openProject">Acessar projeto</a><button type="button" data-project-details="radar" aria-haspopup="dialog"><span data-i18n="details">Detalhes</span><span aria-hidden="true">+</span></button></div>
-                    </div>
-                </article>
-            </div>
-            <p class="other-projects"><span data-i18n="otherProjects">Também por aqui:</span> <a href="exame/">Exame GameDev<span aria-hidden="true"> ↗</span></a></p>
+            <article class="project-card">
+                <img src="assets/images/rome-of-the-dead/capsule.svg" alt="" width="800" height="450" loading="lazy" />
+                <div>
+                    <h3>ROME OF THE DEAD</h3>
+                    <p data-i18n="romeDescription">Ação em terceira pessoa numa Roma antiga cheia de mortos-vivos. Um
+                        protótipo em que testei criar combate e ambientação com apoio de IA.</p>
+                    <p class="project-links"><a href="https://joaosantos-dev.itch.io/rome-the-dead" target="_blank"
+                            rel="noopener noreferrer" data-i18n="seeItch">Ver no itch.io</a></p>
+                </div>
+            </article>
+            <article class="project-card">
+                <img src="assets/images/arena-saep/wallpaper.webp" alt="" width="1672" height="941" loading="lazy" />
+                <div>
+                    <h3>Arena SAEP</h3>
+                    <p data-i18n="arenaDescription">Transforma a revisão para a prova do SAEP em desafio, com códigos
+                        físicos, progressão e ranking entre turmas.</p>
+                    <p class="project-links"><a href="saep/" data-i18n="openArena">Abrir a Arena</a></p>
+                </div>
+            </article>
+            <article class="project-card">
+                <img src="assets/images/Radar Gamedev/Wallpaper.webp" alt="" width="1672" height="941" loading="lazy" />
+                <div>
+                    <h3>Radar GameDev</h3>
+                    <p data-i18n="radarDescription">Uma curadoria da indústria de jogos para estudantes encontrarem
+                        referências e montarem portfólios com mais direção.</p>
+                    <p class="project-links"><a href="radar/" data-i18n="openRadar">Abrir o Radar</a></p>
+                </div>
+            </article>
+            <article class="project-card">
+                <img src="assets/images/exame-gamedev/cover.webp" alt="" width="1200" height="676" loading="lazy" />
+                <div>
+                    <h3>Exame GameDev</h3>
+                    <p data-i18n="examDescription">Simulado prático com ranking para as turmas de Programação de Jogos
+                        Digitais.</p>
+                    <p class="project-links"><a href="exame/" data-i18n="openExam">Ver o ranking</a></p>
+                </div>
+            </article>
         </section>
 
-        <section class="about-section" id="about" data-reading-section aria-labelledby="about-heading">
-            <div class="about-heading"><h2 id="about-heading" data-i18n="aboutHeading">Sobre mim</h2><p data-i18n="aboutIntro">Gosto de transformar ideias em experiências jogáveis.</p><div class="about-portrait"><img src="assets/images/profile/eu.jpeg" alt="João Ricardo" width="1126" height="1501" loading="lazy" /></div></div>
-            <div class="about-copy">
-                <p data-i18n="aboutOne">Sou formado em Análise e Desenvolvimento de Sistemas, com formação técnica em informática. Hoje, desenvolvo meus próprios jogos em Unity e C# e tenho experiência ensinando tecnologia.</p>
-                <p data-i18n="aboutTwo">Gosto de experimentar mecânicas e resolver os problemas técnicos que aparecem pelo caminho. Mercado de Bairro e ROME OF THE DEAD representam bem isso. Meu interesse passa por jogos comerciais, serious games e experiências com personalidade própria.</p>
-                <a class="about-contact" href="mailto:joaodsantos.dev@gmail.com">joaodsantos.dev@gmail.com</a>
-            </div>
+        <section class="section" id="work" data-reading-section aria-labelledby="work-heading">
+            <h2 id="work-heading" data-i18n="workHeading">Trabalhe comigo</h2>
+            <p data-i18n="studioText">Quero trabalhar em um estúdio de jogos. Programo gameplay e sistemas em Unity e
+                C#, como economia, IA, combate e interação.</p>
+            <p class="actions">
+                <a class="button button-primary" href="https://www.linkedin.com/in/jo%C3%A3o-d-santos/" target="_blank"
+                    rel="noopener noreferrer" data-i18n="linkedinAction">Ver meu LinkedIn</a>
+                <a class="button button-secondary" href="mailto:joaodsantos.dev@gmail.com"
+                    data-i18n="emailAction">Enviar e-mail</a>
+            </p>
+            <p><span data-i18n="talksText">Também dou aulas e palestras sobre desenvolvimento de jogos e carreira em
+                    games. Para combinar,</span> <a href="https://wa.me/5549991185457" target="_blank"
+                    rel="noopener noreferrer" data-i18n="talksLink">me chama no WhatsApp</a>.</p>
         </section>
-        <section class="blog-section" id="blog" aria-labelledby="blog-heading">
-            <div class="blog-copy"><h2 id="blog-heading">Blog</h2><p data-i18n="blogDescription">Bastidores, experimentos e o que aprendo criando jogos.</p></div>
-            <a class="button button-secondary" href="blog/" data-i18n="openBlog">Visitar o blog</a>
+
+        <section class="section" id="about" data-reading-section aria-labelledby="about-heading">
+            <h2 id="about-heading" data-i18n="aboutHeading">Sobre mim</h2>
+            <p data-i18n="aboutOne">Sou catarinense. Comecei no técnico em informática integrado ao ensino médio do
+                Instituto Federal Catarinense e continuei lá até me formar em Análise e Desenvolvimento de Sistemas. No
+                caminho, fiz dois semestres de Design na Unoesc e passei dois anos como bolsista de pesquisa, criando um
+                aplicativo que acompanhava a inflação da cesta básica.</p>
+            <p data-i18n="aboutTwo">Dei aulas de robótica no SESI por cinco anos e de programação no SENAI. Hoje moro em
+                Florianópolis, onde sou professor do Técnico em Desenvolvimento de Sistemas e Técnico em Programação de
+                Jogos Digitais.</p>
+            <p><span data-i18n="aboutThree">Uso Unity, C#, Blender e Git no dia a dia, e escrevo sobre o que
+                    aprendo</span> <a href="blog/" data-i18n="aboutBlog">no blog</a>.</p>
         </section>
     </main>
-    <dialog class="project-dialog" id="projectDialog" aria-labelledby="dialogTitle" aria-describedby="dialogDescription">
-        <div class="dialog-panel">
-            <button class="dialog-close" type="button" data-dialog-close aria-label="Fechar detalhes" data-i18n-label="closeDetails">×</button>
-            <img class="dialog-cover" id="dialogImage" src="assets/images/arena-saep/wallpaper.webp" alt="" width="1672" height="941" />
-            <div class="dialog-content">
-                <p class="project-eyebrow" id="dialogCategory"></p><h2 id="dialogTitle"></h2><p class="dialog-description" id="dialogDescription"></p>
-                <div class="dialog-role"><span data-i18n="myRole">Meu papel</span><p id="dialogRole"></p></div>
-                <ul class="dialog-highlights" id="dialogHighlights"></ul>
-                <section class="technical-case" aria-labelledby="caseHeading">
-                    <h3 id="caseHeading" data-i18n="behindGameplay">Por trás do gameplay</h3>
-                    <dl id="dialogCaseStudy"></dl>
-                    <p class="material-note" id="caseNote" data-i18n="caseNote">Campos em preparação indicam documentação ainda não publicada.</p>
-                </section>
-                <a class="button button-primary" id="dialogAccess" href="saep/"><span data-i18n="openProject">Acessar projeto</span><span aria-hidden="true">↗</span></a>
-            </div>
-        </div>
-    </dialog>
 </body>
+
 </html>

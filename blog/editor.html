@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#141d28" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Editor do blog | João Ricardo</title>
+    <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../assets/css/tokens.css" />
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+    <link rel="stylesheet" href="vendor/quill/quill.snow.css" />
+    <link rel="stylesheet" href="css/blog.css" />
+    <link rel="stylesheet" href="css/editor.css" />
+    <script defer src="vendor/quill/quill.js"></script>
+    <script type="module" src="js/editor.js"></script>
+</head>
+<body>
+    <a class="skip-link" href="#main-content" data-i18n="skipLink">Ir para o conteúdo</a>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="../">João Ricardo</a>
+            <nav class="main-nav" aria-label="Navegação principal" data-i18n-label="navLabel">
+                <a href="../#projects" data-i18n="navProjects">Projetos</a>
+                <a href="../#work" data-i18n="navWork">Trabalhe comigo</a>
+                <a href="../#about" data-i18n="navAbout">Sobre</a>
+                <a href="./" aria-current="page" class="active" data-i18n="navBlog">Blog</a>
+            </nav>
+            <div class="header-actions">
+                <div class="lang-switch" role="group" aria-label="Selecionar idioma" data-i18n-label="languageLabel">
+                    <button type="button" data-lang-option="pt" aria-pressed="true">PT</button>
+                    <span aria-hidden="true">/</span>
+                    <button type="button" data-lang-option="en" aria-pressed="false">EN</button>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main class="page-content editor-page" id="main-content">
+        <div class="editor-heading"><div><a class="article-back" href="./" data-editor-i18n="back">Voltar ao blog</a><h1 data-editor-i18n="editorTitle">Editor do blog</h1></div>
+            <div class="account-actions"><span id="accountName"></span><button class="button button-secondary" type="button" id="login" data-editor-i18n="login">Entrar com Google</button><button class="button button-secondary" type="button" id="logout" data-editor-i18n="logout" hidden>Sair</button></div>
+        </div>
+        <p class="editor-status" id="authStatus" role="status" aria-live="polite">Você pode escrever e visualizar. Entre para salvar no blog.</p>
+        <p class="author-setup" id="authorSetup" hidden></p>
+        <div class="recovery-banner" id="recovery" hidden><span data-editor-i18n="recovery">Há um texto salvo neste navegador.</span><button type="button" class="button button-secondary" id="restoreLocal" data-editor-i18n="restore">Recuperar texto</button><button type="button" class="text-button" id="discardLocal" data-editor-i18n="discard">Descartar cópia local</button></div>
+        <div class="editor-layout">
+            <aside class="post-manager" aria-labelledby="managerTitle">
+                <div class="manager-heading"><h2 id="managerTitle" data-editor-i18n="myPosts">Minhas publicações</h2><button type="button" class="button button-secondary" id="newPost" data-editor-i18n="new">Novo texto</button></div>
+                <label class="sr-only" for="postSearch" data-editor-i18n="search">Buscar publicação</label><input id="postSearch" type="search" placeholder="Buscar publicação" data-editor-placeholder="search" />
+                <div class="manager-filters"><label for="postFilter" class="sr-only" data-editor-i18n="filter">Filtrar publicações</label><select id="postFilter"><option value="all" data-editor-i18n="all">Todas</option><option value="draft" data-editor-i18n="drafts">Rascunhos</option><option value="published" data-editor-i18n="publishedPlural">Publicadas</option></select><button class="text-button" type="button" id="refreshPosts" data-editor-i18n="refresh" disabled>Atualizar lista</button></div>
+                <p id="managerStatus" class="field-hint" role="status" data-editor-i18n="managerSignedOut">Entre para ver suas publicações.</p><ul id="managedPosts" class="managed-posts"></ul>
+            </aside>
+            <div class="writing-desk">
+                <div class="editor-actionbar"><span id="postStateLabel" class="post-state">Novo rascunho</span><div class="editor-actions"><button type="button" class="button button-secondary" id="previewToggle" aria-pressed="false" data-editor-i18n="preview">Visualizar</button><button type="button" class="button button-secondary" id="saveDraft" data-editor-i18n="saveDraft" disabled>Salvar rascunho</button><button type="button" class="button button-primary" id="publishPost" data-editor-i18n="publish" disabled>Publicar</button></div></div>
+                <p id="saveStatus" class="editor-status" role="status" aria-live="polite"></p>
+                <div id="writingFields">
+                    <label for="postTitle" class="sr-only" data-editor-i18n="title">Título</label><input class="post-title-input" id="postTitle" maxlength="180" placeholder="Título da publicação" data-editor-placeholder="titlePlaceholder" autocomplete="off" />
+                    <label for="postExcerpt" data-editor-i18n="excerpt">Resumo</label><textarea id="postExcerpt" maxlength="320" rows="2" placeholder="Uma ou duas frases para o card do blog." data-editor-placeholder="excerptPlaceholder"></textarea>
+                    <details class="post-settings" id="postSettings"><summary data-editor-i18n="settings">Capa e detalhes da publicação</summary>
+                        <div class="settings-grid">
+                            <div><label for="postSlug" data-editor-i18n="slug">Endereço do post</label><input id="postSlug" maxlength="120" autocomplete="off" spellcheck="false" aria-describedby="slugHint" /><p class="field-hint" id="slugHint">post.html?slug=</p></div>
+                            <div><label for="postCategory" data-editor-i18n="category">Categoria</label><select id="postCategory"><option value="gamedev">Game Development</option><option value="devlog">Devlog</option><option value="gameplay">Gameplay Programming</option><option value="ai" data-i18n="ai">IA aplicada a jogos</option><option value="architecture" data-i18n="architecture">Arquitetura &amp; otimização</option></select></div>
+                            <div><label for="postTags" data-editor-i18n="tags">Tags (separadas por vírgula)</label><input id="postTags" maxlength="778" placeholder="Unity, C#, Gameplay" /></div>
+                            <div><label for="postLanguage" data-editor-i18n="language">Idioma do texto</label><select id="postLanguage"><option value="pt">Português</option><option value="en">English</option></select></div>
+                            <div class="settings-wide"><label for="postCover" data-editor-i18n="cover">Link da capa</label><input id="postCover" type="url" maxlength="4096" placeholder="https://…" inputmode="url" /><p class="field-hint" data-editor-i18n="coverHint">Imagem pública. Os arquivos não são enviados ao Firebase.</p></div>
+                            <div class="settings-wide"><label for="postCoverAlt" data-editor-i18n="coverAlt">Descrição da capa para quem usa leitor de tela</label><input id="postCoverAlt" maxlength="250" /></div>
+                        </div>
+                    </details>
+                    <div class="rich-editor">
+                        <div id="toolbar" class="editor-toolbar" role="group" aria-label="Formatação do texto" data-editor-label="formatting">
+                            <label class="sr-only" for="headingFormat" data-editor-i18n="textStyle">Estilo do texto</label><select id="headingFormat" class="ql-header" aria-label="Estilo do texto" data-editor-label="textStyle"><option value="" selected data-editor-i18n="paragraph">Parágrafo</option><option value="1" data-editor-i18n="heading2">Título de seção</option><option value="2" data-editor-i18n="heading3">Subtítulo</option><option value="3" data-editor-i18n="heading4">Título menor</option></select>
+                            <button type="button" class="ql-bold" aria-label="Negrito" data-editor-label="bold"><b>B</b></button><button type="button" class="ql-italic" aria-label="Itálico" data-editor-label="italic"><i>I</i></button><button type="button" class="ql-underline" aria-label="Sublinhado" data-editor-label="underline"><u>U</u></button><button type="button" class="ql-strike" aria-label="Tachado" data-editor-label="strike"><s>S</s></button>
+                            <label class="sr-only" for="sizeFormat" data-editor-i18n="textSize">Tamanho do texto</label><select id="sizeFormat" class="ql-size" aria-label="Tamanho do texto" data-editor-label="textSize"><option value="small" data-editor-i18n="small">Pequeno</option><option value="" selected data-editor-i18n="normal">Normal</option><option value="large" data-editor-i18n="large">Grande</option><option value="huge" data-editor-i18n="huge">Maior</option></select>
+                            <label class="sr-only" for="colorFormat" data-editor-i18n="textColor">Cor do texto</label><select id="colorFormat" class="ql-color" aria-label="Cor do texto" data-editor-label="textColor"><option value="" selected data-editor-i18n="defaultColor">Cor padrão</option><option value="#e9eff4" data-editor-i18n="white">Branco</option><option value="#79c8f5" data-editor-i18n="blue">Azul</option><option value="#a3be71" data-editor-i18n="green">Verde</option><option value="#ffb4a8" data-editor-i18n="coral">Coral</option></select>
+                            <button type="button" class="ql-list" value="bullet" aria-label="Lista com marcadores" data-editor-label="bullets">• Lista</button><button type="button" class="ql-list" value="ordered" aria-label="Lista numerada" data-editor-label="numbered">1. Lista</button>
+                            <button type="button" class="ql-indent" value="-1" aria-label="Diminuir recuo" data-editor-label="outdent">←</button><button type="button" class="ql-indent" value="+1" aria-label="Aumentar recuo" data-editor-label="indent">→</button>
+                            <label class="sr-only" for="alignFormat" data-editor-i18n="alignment">Alinhamento</label><select id="alignFormat" class="ql-align" aria-label="Alinhamento" data-editor-label="alignment"><option value="" selected data-editor-i18n="left">À esquerda</option><option value="center" data-editor-i18n="center">Centralizado</option><option value="right" data-editor-i18n="right">À direita</option><option value="justify" data-editor-i18n="justify">Justificado</option></select>
+                            <button type="button" class="ql-blockquote" aria-label="Citação" data-editor-label="quote">“ ”</button><button type="button" class="ql-code" aria-label="Código em linha" data-editor-label="inlineCode">&lt;/&gt;</button><button type="button" class="ql-code-block" aria-label="Bloco de código" data-editor-label="codeBlock">{ }</button><button type="button" class="ql-link" aria-label="Inserir link" data-editor-label="link">Link</button>
+                            <button type="button" id="insertImage" data-editor-i18n="image">Imagem / GIF</button><button type="button" id="insertVideo" data-editor-i18n="video">Vídeo</button><button type="button" id="insertDivider" data-editor-i18n="divider">Separador</button>
+                            <button type="button" id="undo" aria-label="Desfazer" data-editor-label="undo">↶</button><button type="button" id="redo" aria-label="Refazer" data-editor-label="redo">↷</button><button type="button" class="ql-clean" aria-label="Limpar formatação" data-editor-label="clear">Tx</button>
+                        </div>
+                        <div id="richText"></div>
+                    </div>
+                    <div class="editor-bottomline"><p class="field-hint" data-editor-i18n="pasteHint">Cole um link de imagem, GIF ou vídeo no texto para incorporar. Selecione uma mídia para editar ou remover.</p><span id="wordCount"></span></div>
+                    <div class="post-danger-actions"><button type="button" class="text-button" id="unpublishPost" data-editor-i18n="unpublish" hidden>Retirar do ar</button><button type="button" class="text-button danger" id="deletePost" data-editor-i18n="delete" hidden>Excluir publicação</button><a class="text-button" id="viewPublished" target="_blank" rel="noopener noreferrer" data-editor-i18n="viewPublished" hidden>Abrir publicação</a></div>
+                </div>
+                <article id="preview" class="post-preview" aria-labelledby="previewTitle" hidden><header class="article-header"><p class="project-eyebrow" id="previewCategory"></p><h2 id="previewTitle"></h2><p class="article-excerpt" id="previewExcerpt"></p></header><div class="article-layout"><section class="article-reading" aria-labelledby="previewAbout"><h2 id="previewAbout" class="article-section-title" data-i18n="aboutPost">Sobre esta publicação</h2><div id="previewContent" class="article-content"></div></section><aside class="article-sidebar"><div id="previewCover"></div><p>João Ricardo</p><span>Game Developer · Unity / C#</span></aside></div></article>
+            </div>
+        </div>
+        <noscript><p class="feed-state">Ative o JavaScript para usar o editor.</p></noscript>
+    </main>
+    <dialog id="mediaDialog" class="editor-dialog" aria-labelledby="mediaDialogTitle">
+        <form id="mediaForm"><h2 id="mediaDialogTitle" data-editor-i18n="insertMedia">Inserir mídia por link</h2><label for="mediaURL" data-editor-i18n="mediaURL">Link público da mídia</label><input id="mediaURL" type="url" required maxlength="4096" placeholder="https://…" inputmode="url" aria-describedby="mediaHelp" /><p id="mediaHelp" class="field-hint" data-editor-i18n="mediaHelp">Imagens e GIFs: link direto do arquivo. Vídeos: YouTube, Vimeo ou arquivo MP4, WebM ou OGV.</p><label for="mediaAlt" data-editor-i18n="mediaAlt">Descrição acessível da imagem ou do vídeo</label><input id="mediaAlt" maxlength="500" /><label for="mediaCaption" data-editor-i18n="caption">Legenda (opcional)</label><input id="mediaCaption" maxlength="500" /><p id="mediaError" class="form-error" role="alert"></p><div class="dialog-actions"><button type="button" class="text-button danger" id="removeMedia" data-editor-i18n="removeMedia" hidden>Remover mídia</button><button type="button" class="button button-secondary" id="cancelMedia" data-editor-i18n="cancel">Cancelar</button><button type="submit" class="button button-primary" data-editor-i18n="insert">Inserir</button></div></form>
+    </dialog>
+    <dialog id="linkDialog" class="editor-dialog" aria-labelledby="linkDialogTitle"><form id="linkForm"><h2 id="linkDialogTitle" data-editor-i18n="link">Inserir link</h2><label for="linkText" data-editor-i18n="linkText">Texto do link</label><input id="linkText" maxlength="500" required /><label for="linkURL" data-editor-i18n="linkURL">Endereço do link</label><input id="linkURL" type="url" placeholder="https://…" required maxlength="4096" /><p id="linkError" class="form-error" role="alert"></p><div class="dialog-actions"><button type="button" class="button button-secondary" id="cancelLink" data-editor-i18n="cancel">Cancelar</button><button type="submit" class="button button-primary" data-editor-i18n="insert">Inserir</button></div></form></dialog>
+    <dialog id="confirmDialog" class="editor-dialog" aria-labelledby="confirmTitle"><h2 id="confirmTitle"></h2><p id="confirmText"></p><div class="dialog-actions"><button type="button" id="confirmCancel" class="button button-secondary" data-editor-i18n="cancel">Cancelar</button><button type="button" id="confirmAccept" class="button button-primary" data-editor-i18n="confirm">Confirmar</button></div></dialog>
+</body>
+</html>

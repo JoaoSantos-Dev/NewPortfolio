@@ -1,8 +1,33 @@
 # Blog de João Ricardo
 
-HTML, CSS e módulos JavaScript nativos. O site só lê artigos. Não há editor, autenticação de visitantes, escrita no banco ou conteúdo demonstrativo publicado.
+Blog e editor visual em HTML, CSS e JavaScript, sem framework nem build. O editor usa uma cópia local do **Quill 2.0.3** (licença BSD em `vendor/quill/LICENSE`). Os leitores não baixam essa biblioteca nem o Firebase Authentication.
 
-## Executar
+## Escrever uma publicação
+
+1. Abra **Blog → Escrever** (`blog/editor.html`).
+2. Escreva o título, o resumo e o conteúdo. A barra permite títulos, negrito, itálico, sublinhado, tachado, tamanhos, cores, listas, recuos, alinhamento, citações, código, links, separadores, desfazer e refazer.
+3. Cole um link de mídia diretamente no texto, na posição desejada. Também pode usar **Imagem / GIF** ou **Vídeo** para informar descrição acessível e legenda. Cada mídia tem botões para editar ou remover; o teclado também permite apagar os blocos.
+4. Em **Capa e detalhes da publicação**, escolha capa por URL, categoria, tags, idioma e endereço. O endereço é sugerido a partir do título; depois de publicado, mantenha-o para preservar links compartilhados.
+5. Use **Visualizar** para conferir a leitura no estilo “Sobre este jogo” da Steam.
+6. Entre com sua conta Google de autor. Escolha **Salvar rascunho** ou **Publicar** e confirme a publicação.
+
+A lista lateral abre textos existentes e permite buscar ou filtrar rascunhos/publicados. Depois de publicar, **Atualizar publicação** salva revisões, **Retirar do ar** devolve o texto a rascunho e **Excluir publicação** remove o artigo após confirmação. Publicação não é agendamento: fica pública quando a gravação termina.
+
+O editor guarda uma cópia local após pequenas pausas na escrita, ao sair da aba e ao fechar a página. Ao reabrir, use **Recuperar texto**. Essa cópia pertence àquele navegador; não substitui um rascunho salvo no blog. Se o armazenamento do navegador estiver bloqueado, há aviso e o editor continua funcionando. **Baixar rascunho** exporta um arquivo JSON com texto, formatação e links; **Abrir rascunho** importa esse arquivo como um novo texto. Nenhuma mídia é incluída nesse arquivo.
+
+Atalhos: **Ctrl/Cmd+B**, **I**, **U**, **Z**; **Ctrl/Cmd+K** insere link; **Ctrl/Cmd+S** salva rascunho ou pede confirmação para atualizar uma publicação. Sem login, o último atalho guarda a cópia local.
+
+## Mídias por link, sem Firebase Storage
+
+- Imagens e GIFs: URL pública direta do arquivo (`.jpg`, `.png`, `.webp`, `.avif`, `.gif`, etc.). URLs sem extensão também podem ser inseridas pelo botão **Imagem / GIF**.
+- Vídeos: YouTube, incluindo `youtu.be` e Shorts, Vimeo, ou link direto para MP4, WebM/OGV. URLs de arquivos sem extensão podem ser inseridas por **Vídeo**.
+- O botão de mídia aceita um endereço, nunca código de incorporação/HTML. Links de páginas de álbuns, Google Drive privado, redes sociais ou sites que proíbem incorporação precisam ser substituídos por um endereço público compatível.
+- GIFs têm controle de reprodução; começam parados quando o visitante prefere movimento reduzido. Vídeos usam controles e não reproduzem automaticamente. YouTube usa `youtube-nocookie.com`.
+- O Firestore recebe somente URLs, texto e formatação. Não há upload, uso do SDK Storage, arquivos em base64 nem envio de imagens da área de transferência. Colar ou arrastar arquivos locais mostra orientação para usar um link.
+
+Os arquivos continuam nos provedores escolhidos. Se o provedor remover a mídia ou impedir incorporação, o post mostra uma mensagem com opção de abrir o original. Imagens e vídeos externos fazem requisições aos respectivos provedores.
+
+## Executar localmente
 
 Na raiz do portfólio:
 
@@ -10,78 +35,54 @@ Na raiz do portfólio:
 python3 -m http.server 8000
 ```
 
-Abra `http://localhost:8000/blog/`. Use HTTP; módulos JavaScript não devem ser abertos por `file://`.
+Abra `http://localhost:8000/blog/editor.html`. O editor, a formatação, a prévia e os arquivos de rascunho funcionam antes da configuração do Firebase. Para login e gravação no blog, faça a configuração abaixo. Módulos não funcionam por `file://`.
 
-O SDK modular 13.2.0 é carregado do CDN oficial, somente no blog. App e Firestore foram verificados nessa mesma versão. `js/firebase.js` mantém uma única instância nomeada `portfolio-blog`; as credenciais dos outros projetos do repositório não são usadas.
+## Ativar a publicação no Firebase (uma única vez)
 
-## Configurar o Firebase Console
+**Nenhum deploy, alteração no Authentication ou gravação no banco real foi executado durante esta implementação.** Os arquivos são uma configuração revisável; precisam ser aplicados ao projeto para habilitar a gravação.
 
-Nenhuma destas ações foi executada remotamente durante a implementação.
+1. Abra o [Firebase Console do projeto blog-9b77e](https://console.firebase.google.com/project/blog-9b77e/overview). Em **Firestore Database**, crie o banco padrão `(default)` caso ainda não exista, com regras restritas.
+2. Em **Authentication → Sign-in method**, habilite **Google**, selecione o e-mail de suporte e salve. Em **Settings → Authorized domains**, inclua o domínio real do portfólio. Para desenvolvimento, confira `localhost` e/ou `127.0.0.1`; os domínios não incluem porta nem `http://`.
+3. Em **Firestore → Rules**, publique o conteúdo completo de [firestore.rules](firestore.rules). Ele permite somente artigos publicados para visitantes e autoriza escrita apenas para UIDs incluídos na lista de autores.
+4. Abra o editor e entre com a conta Google que usará para escrever. Na primeira entrada, ela ainda não terá acesso de autor. Copie o **UID** exibido no editor (também disponível em **Authentication → Users**).
+5. No Firestore, crie uma coleção **`blogAdmins`**, com um documento cujo **ID é exatamente esse UID**, e o campo **`enabled` do tipo boolean com valor `true`**. Essa é a única autorização manual: o site não permite que alguém adicione a si mesmo à lista.
+6. Recarregue o editor. A mensagem passa a **Acesso de autor liberado**. A partir daí, escreva, salve e publique inteiramente pelo editor; não precisa cadastrar campos de artigos no Console.
+7. Aplique os índices de [firestore.indexes.json](firestore.indexes.json) e aguarde sua criação. Para a coleção `posts`: `status` crescente + `publishedAt` decrescente; `status` crescente + `category` crescente + `publishedAt` decrescente; `status` crescente + `slug` crescente. Desative indexação dos campos grandes `content` e `contentDelta` conforme as isenções do arquivo. A listagem do autor usa leitura da coleção autorizada e ordenação local, sem índice adicional.
 
-1. Abra o projeto **blog-9b77e** no [Firebase Console](https://console.firebase.google.com/project/blog-9b77e/overview).
-2. Em **Build → Firestore Database**, crie o banco padrão `(default)`, se ainda não existir. Escolha a localização adequada e comece com regras restritas, sem modo de teste aberto.
-3. Na aba **Rules**, copie o conteúdo de [firestore.rules](firestore.rules), revise e publique pelo Console.
-4. Na aba **Indexes**, crie os índices de coleção `posts` descritos em [firestore.indexes.json](firestore.indexes.json):
-   - `status` crescente + `publishedAt` decrescente;
-   - `status` crescente + `category` crescente + `publishedAt` decrescente;
-   - `status` crescente + `slug` crescente.
-   Aguarde a conclusão da criação. Uma consulta pode falhar enquanto o índice está sendo preparado. A isenção de índice do campo `content` no JSON é recomendada porque esse texto não participa de pesquisas.
-5. Em **Data**, crie a coleção `posts` e um documento com ID automático. Cadastre inicialmente `status: "draft"`.
-6. Preencha os campos abaixo. Para publicar, altere `status` para `published` e preencha `publishedAt` como **Timestamp**. Apenas trocar a data não agenda publicação; o controle público é `status`.
+Para revogar uma conta, defina `blogAdmins/{uid}.enabled` como `false` no Console. Login com Google, sozinho, não concede permissão de autor. Leitores não precisam de login. Não use permissões públicas de escrita nem coloque chaves administrativas no site.
 
-Firebase Authentication não é necessário para os leitores nem para quem edita pelo Firebase Console. O acesso ao Console usa as permissões administrativas/IAM da conta Google. Essas operações administrativas são distintas da escrita via SDK web, que fica negada.
+O SDK modular **13.2.0** usa a configuração pública de `js/firebase.js` e a instância nomeada `portfolio-blog`. Authentication e funções de escrita são carregados somente pelo editor. Módulos dos outros projetos do repositório não foram alterados.
 
-## Documento de artigo
+## Dados e consistência
 
-| Campo | Tipo no Console | Uso |
-| --- | --- | --- |
-| `title` | string | Título obrigatório; até 180 caracteres |
-| `slug` | string | Obrigatório e único, exemplo `meu-primeiro-devlog`; letras minúsculas sem acento, números e hífens, até 120 caracteres |
-| `excerpt` | string | Resumo do card e dos metadados, até 320 caracteres |
-| `content` | string | Texto/Markdown limitado; use quebras de linha reais, até 250 mil caracteres |
-| `coverImage` | string | URL pública HTTP/HTTPS da capa; vazio quando não houver material real |
-| `coverAlt` | string | Descrição da capa quando ela acrescentar informação ao artigo |
-| `category` | string | Um dos identificadores abaixo; ausência assume `gamedev` na apresentação, mas o filtro exige o campo preenchido |
-| `tags` | array de strings | Tecnologias e assuntos, exemplo `Unity`, `C#`, `Gameplay` |
-| `status` | string | `draft` ou `published`; outros valores também não ficam públicos |
-| `publishedAt` | timestamp | Obrigatório para aparecer na listagem e para leitura |
-| `updatedAt` | timestamp | Opcional; data da última revisão |
-| `language` | string | `pt` ou `en`; ausência assume `pt` |
+A coleção `posts` mantém `title`, `slug`, `excerpt`, `content`, `coverImage`, `coverAlt`, `category`, `tags`, `language`, `status`, `publishedAt`, `updatedAt` e `createdAt`. Os textos novos acrescentam:
 
-Categorias: `gamedev`, `devlog`, `gameplay`, `ai`, `architecture`. Elas correspondem a desenvolvimento de jogos, devlogs, programação de gameplay, IA aplicada a jogos e arquitetura/otimização.
+```text
+contentFormat: "delta-v1"
+contentDelta: { ops: [...] }
+```
 
-Artigos com slug, título ou data inválidos não são apresentados. Slugs duplicados geram erro na leitura individual para evitar mostrar o artigo errado. A URL fica em `blog/post.html?slug=meu-primeiro-devlog`.
+`contentDelta` é um documento estruturado com formatação e mídias por URL, sem HTML executável. `content` contém a versão textual para compatibilidade. O artigo antigo em Markdown continua legível; ao abri-lo no editor, ele é convertido para formatação visual, com aviso para revisar a prévia antes de salvar.
 
-A listagem busca 12 documentos por página, em ordem decrescente de publicação. O filtro de categoria é aplicado no Firestore, antes da paginação. Cards apresentam tags, categoria, data e resumo. Não há artigos de exemplo no banco ou na interface.
+Limites: título 180 caracteres, slug 120, resumo 320, até 12 tags de 64 caracteres, até 5 mil operações de formatação e 700 mil caracteres no conteúdo estruturado. O Firestore também aplica seu limite por documento. Rascunhos podem começar sem título; para publicar é obrigatório ter título e conteúdo. Datas de gravação e publicação vêm do servidor. Republicar preserva a data de publicação original.
 
-## Formato seguro do conteúdo
+Slugs são reservados em `postSlugs/{slug}` em uma transação, para evitar colisões entre abas; artigos antigos também são consultados antes da gravação. Um controle de versão impede sobrescrever uma revisão mais nova feita em outra aba. Em caso de conflito, baixe seu rascunho, reabra o texto pela lista atualizada e reconcilie as mudanças.
 
-Suporte a parágrafos, títulos `##`/`###`/`####`, listas simples com `-` ou `1.`, citações com `>`, **negrito**, código entre crases, blocos cercados por três crases e links `[texto](https://exemplo.com)`.
+## Leitura, identidade e segurança
 
-O título principal vem do campo `title`. Um `#` dentro do conteúdo vira subtítulo, evitando múltiplos H1. Não há suporte a HTML, scripts, iframes, estilos, imagens embutidas ou Markdown completo. Tags HTML são exibidas como texto; não são executadas. Links e capas passam por validação de protocolo. Conteúdo, títulos e resumos são inseridos por APIs de texto do DOM, sem `innerHTML`.
+A página pública usa uma coluna de leitura, títulos ciano, separadores e mídia entre parágrafos, com uma faixa lateral discreta de autor/capa. Compartilha tokens, fontes locais, navegação e PT/EN do portfólio. O idioma do texto é definido pelo autor; o seletor traduz a interface, não o artigo.
 
-Quando não houver capa, o card mostra **Artigo sem capa**. Quando o texto estiver vazio, a página informa que o conteúdo ainda não foi adicionado.
+- O leitor só consulta `status == 'published'`; rascunhos são bloqueados pelas regras, sem depender da interface.
+- Uma conta autorizada pode gerenciar os posts. Usuários autenticados sem autorização continuam sem leitura de rascunhos ou escrita.
+- As regras verificam o esquema de gravação. O renderizador público valida novamente texto, formatação e URLs; cria elementos pelo DOM e não interpreta HTML do banco. Iframes aceitam somente URLs construídas para YouTube/Vimeo. Protocolos executáveis, URLs com credenciais e arquivos em base64 são rejeitados.
+- Não coloque informações privadas em documentos publicados: o documento inteiro é legível pelo visitante.
+- Há estados distintos para carregamento, vazio, erro e artigo ausente, com nova tentativa. Falhas de gravação mantêm o texto no editor e na cópia local quando disponível.
+- A API key web é configuração pública; a autorização está nas regras e na lista de UIDs.
 
-## Segurança e estados
+O editor tem `noindex, nofollow`. Artigos válidos atualizam título, descrição, canonical, Open Graph e JSON-LD `BlogPosting`. Artigos ausentes/erros ficam com `noindex`. Como a leitura é feita no cliente, robôs que não executam JavaScript veem apenas o HTML inicial. Pré-renderização para prévias sociais e um sitemap de URLs publicadas continuam sendo melhorias futuras.
 
-- A configuração e a API key web são públicas e não concedem poderes administrativos.
-- O banco permite leitura pública somente de documentos com `status == 'published'` e nega toda escrita do cliente, inclusive de usuários autenticados.
-- As consultas sempre incluem esse filtro; regras não filtram automaticamente uma consulta irrestrita. Rascunhos não são enviados ao navegador para depois serem escondidos.
-- Campos privados não devem ser colocados em documentos públicos de `posts`: um artigo publicado disponibiliza o documento inteiro.
-- A interface distingue carregamento, coleção/categoria vazia, falha de leitura e artigo ausente/não publicado. Rede, regras, índices ou banco não configurado produzem estado de erro com nova tentativa, sem fingir que a coleção está vazia.
-- Há limite de espera de 12 segundos na interface. Uma falha ao baixar o próprio módulo SDK exige recarregar a página; o botão de nova tentativa faz isso nesse caso.
-- Não há Analytics, Authentication, Storage, listeners permanentes, escrita ou persistência local de artigos. A mídia externa do portfólio é carregada somente após clique.
+## Testes
 
-## Idioma, identidade e SEO
+Veja [tests/README.md](../tests/README.md). A interface é testada com SDKs substituídos por dados locais; as regras são executadas no emulador real, projeto `demo-portfolio-blog`. Nada é enviado ao Firebase de produção.
 
-O blog usa os tokens e componentes de `../assets/css/`, além de `../assets/js/site.js` para idioma, âncoras e metadados. PT/EN da interface compartilha a preferência do portfólio. O texto do autor não é traduzido automaticamente: `language` informa o idioma do artigo.
-
-A página inicial possui título, descrição e canonical estáticos. Um artigo válido atualiza título, descrição, canonical, Open Graph e JSON-LD `BlogPosting`. Páginas de artigo vazias, inválidas ou com erro mantêm `noindex`. O sitemap inicial inclui apenas a home e a listagem; URLs reais de artigos devem ser adicionadas depois de publicados.
-
-O conteúdo dos artigos depende de JavaScript e do Firestore. Robôs que não executam JavaScript, incluindo muitos geradores de prévias sociais, verão apenas o HTML inicial. Pré-renderização/exportação estática de artigos e metadados é uma melhoria futura; não há alegação de SEO completo ou HTML de artigo entregue pelo servidor nesta etapa. Não foram criadas URLs de idioma separadas nem `hreflang` fictício.
-
-## Verificação local
-
-Veja [tests/README.md](../tests/README.md). Os testes de interface substituem apenas os módulos CDN do SDK por dados locais, exercitando os módulos reais de consulta e renderização. Os testes de regras usam o emulador com projeto `demo-portfolio-blog`, sem conexão ao banco de produção.
-
-Referências: [SDK por CDN](https://firebase.google.com/docs/web/alt-setup), [versão 13.2.0](https://firebase.google.com/support/release-notes/js), [regras e consultas](https://firebase.google.com/docs/firestore/security/rules-query).
+Referências: [Quill/Delta](https://quilljs.com/docs/delta), [login Google no Firebase](https://firebase.google.com/docs/auth/web/google-signin), [condições nas regras](https://firebase.google.com/docs/firestore/security/rules-conditions).

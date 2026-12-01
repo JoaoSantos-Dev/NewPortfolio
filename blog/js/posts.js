@@ -19,6 +19,8 @@ export function normalizePost(snapshot) {
         slug: data.slug,
         excerpt: string(data.excerpt, 320),
         content: string(data.content, 250000),
+        contentFormat: data.contentFormat === 'delta-v1' ? 'delta-v1' : 'markdown',
+        contentDelta: data.contentFormat === 'delta-v1' ? data.contentDelta : null,
         coverImage: string(data.coverImage, 4096),
         coverAlt: string(data.coverAlt, 250),
         category: string(data.category, 80) || 'gamedev',

@@ -1,21 +1,27 @@
 # Identidade e componentes
 
-A vitrine mantém sua organização e tipografia Barlow/Barlow Condensed. A base ficou mais escura, com superfícies sólidas e contrastes inspirados em interfaces de jogos. Gameplay é o foco da abertura; a foto e a trajetória ficam em Sobre mim. Não há brilho, degradê decorativo, rodapé ou conteúdo publicado fictício.
+Site pessoal leve e claro. No desktop, a apresentação (foto, nome, texto e redes) fica à esquerda e os produtos em duas colunas de cards à direita: 1–3 na primeira coluna, 4–6 na segunda. No celular a página vira um linktree: nome em uma linha e os cards dos produtos logo abaixo. Apresentação e redes vêm depois. Seguem Projetos, Trabalhe comigo e Sobre mim. Regra: KISS. Sem rótulos em caixa alta, separadores "·", setas "→", modal ou vídeo embutido. Também não usamos conteúdo nem métricas inventados.
 
 ## Fonte de verdade
 
-`assets/css/tokens.css` organiza três camadas: primitivas (paleta/escala), semânticas (fundo, texto, link, borda) e componentes (botão, card, foco). Portfólio e blog carregam esse arquivo antes de `styles.css`. `blog.css` acrescenta apenas listagem e leitura.
+`assets/css/tokens.css` organiza três camadas: primitivas, semânticas e componentes. `styles.css` contém só o que o blog também usa (fontes, cabeçalho, botões, tags). `home.css` é exclusivo da página inicial. Blog e editor usam os mesmos tokens. O nome `--cyan` foi mantido por compatibilidade e significa "acento".
 
-- Espaçamento: escala de 4 px (`--space-1` a `--space-16`), com `--page-gutter` e `--section-gap` semânticos.
-- Tipografia: Barlow para leitura; Barlow Condensed para nome e títulos; fontes locais com `font-display: swap`.
-- Ações: verde sólido para a ação principal; borda neutra e estado ciano para ações secundárias. Botões usam `--control-height`, `--radius-small` e as mesmas cores em todas as páginas.
-- Estados: hover de cor/borda, active com deslocamento de 1 px, disabled com texto legível e foco visível de 2 px. Redução de movimento desativa transições e rolagem suave.
-- Responsividade: 1100 px ajusta margens; 850 px reorganiza ferramentas/cards; 640 px usa cabeçalho em duas linhas, uma coluna e margens menores. Esses breakpoints são explícitos porque variáveis CSS não podem ser usadas diretamente em media queries nativas.
+- Cor: fundo branco, texto `#1c2530`, cinza `#55616e`, linhas `#dde4ea` e um único acento verde-mar `#0b6477`, que tem uma versão suave (`--tint`) no destaque do curso.
+- Tipografia: só Barlow (400 e 600). Títulos em sentence case.
+- Fundo: off-white `#f6f8fa` com uma grade de pontos bem fraca. Os cards são brancos.
+- Efeito: `assets/js/ripple.js` desenha anéis de água atrás da página quando o mouse se move ou clica. Ao sair de um card ou ícone das redes, uma onda suave sai do contorno dele; ao clicar, três ondas fortes. Não roda em telas de toque nem com "reduzir movimento" ativo.
+- No PC, a tela inicial (apresentação e cards) ocupa a altura inteira da janela. Projetos só aparece ao rolar.
+- Redes: uma linha de ícones abaixo do nome.
+- O card do curso é o único com fundo colorido. Os outros são brancos, com borda fina.
 
-`assets/js/site.js` mede o cabeçalho com ResizeObserver, mantém `--header-height` e dá foco ao destino das âncoras. O mesmo módulo compartilha idioma e metadados, sem copiar controladores para cada página.
+## Adicionar um produto
 
-## Materiais e honestidade
+Originais de fotos e logos ficam em `assets/originals/`; as versões usadas no site, em `assets/images/`. Em `index.html`, dentro de `.links`, copie um `<li>` e ajuste link, miniatura (`assets/images/thumbs/`, quadrada, 112 px) e textos. A grade de desktop tem 3 linhas; com mais de 6 cards, ajuste `grid-template-rows` em `home.css`. Para traduzir, dê um `data-i18n` ao texto e adicione a chave em PT e EN em `assets/js/script.js`. O último card (`.link-card-soon`) é o "Em breve": atualize ou remova quando lançar.
 
-A abertura usa a miniatura real do devlog #01 do Mercado de Bairro e carrega o vídeo somente após ação do visitante. A arte de ROME OF THE DEAD é uma capa tipográfica, não uma captura de gameplay. Os detalhes de Arena SAEP e Radar GameDev descrevem funções verificadas no código existente. Em Mercado de Bairro e ROME OF THE DEAD, os campos de desafio, solução e resultado são placeholders identificados até haver documentação fornecida pelo autor. Nenhuma métrica foi criada.
+`assets/js/site.js` cuida das âncoras, do idioma PT/EN e dos metadados de todas as páginas.
 
-Acessibilidade automática complementa revisão de teclado, foco, contraste, reflow e estados de carregamento. Não substitui validação completa com leitores de tela. Limitações de SEO do blog estático estão documentadas em `blog/README.md`.
+## Escrita e leitura de publicações
+
+A página individual usa título condensado e uma coluna principal para o conteúdo, com seção marcada por uma linha ciano e uma faixa lateral de capa/autor. O corpo tem títulos ciano menores, texto cinza-azulado, citações, listas, código, imagens, GIFs e vídeos entre os parágrafos. Em telas pequenas, a faixa lateral passa para baixo do conteúdo. Não há rodapé ou marca-d’água.
+
+A escrita tem uma lista lateral de publicações, campos de título/resumo, detalhes recolhíveis e barra de formatação. A única ação verde é publicar/atualizar. Prévia, rascunho e login usam ações secundárias. A prévia e a publicação compartilham o renderizador de conteúdo e as mídias; o Quill é carregado apenas no editor. A interface segue PT/EN, sem traduzir automaticamente o texto escrito pelo autor.

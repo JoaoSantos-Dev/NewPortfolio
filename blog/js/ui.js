@@ -16,7 +16,7 @@ export const COPY = {
         articleErrorTitle: 'Não foi possível carregar este artigo.', articleErrorText: 'Tente novamente ou veja as outras publicações.',
         author: 'Por João Ricardo', updated: 'Atualizado em', contentPending: 'O conteúdo deste artigo ainda não foi adicionado.',
         loaded: 'Publicações carregadas.', articleLoaded: 'Artigo carregado.', moreError: 'Não foi possível carregar mais artigos. Tente novamente.',
-        noScript: 'Ative o JavaScript para carregar as publicações do blog.'
+        articleCoverLabel: 'Capa e autor da publicação', aboutPost: 'Sobre esta publicação', editorLink: 'Escrever', noScript: 'Ative o JavaScript para carregar as publicações do blog.'
     },
     en: {
         blogBy: 'João Ricardo’s blog', blogTitle: 'Blog | João Ricardo — Game Development', blogDescription: 'Devlogs, Unity and C#, gameplay systems and João Ricardo’s game development experiments.',
@@ -33,7 +33,7 @@ export const COPY = {
         articleErrorTitle: 'Unable to load this article.', articleErrorText: 'Try again or explore the other publications.',
         author: 'By João Ricardo', updated: 'Updated on', contentPending: 'The content of this article has not been added yet.',
         loaded: 'Publications loaded.', articleLoaded: 'Article loaded.', moreError: 'Unable to load more articles. Please try again.',
-        noScript: 'Enable JavaScript to load blog publications.'
+        articleCoverLabel: 'Publication cover and author', aboutPost: 'About this post', editorLink: 'Write', noScript: 'Enable JavaScript to load blog publications.'
     }
 };
 export const copy = () => COPY[getLanguage()];

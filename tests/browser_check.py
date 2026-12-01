@@ -86,37 +86,27 @@ with sync_playwright() as p:
 
     ctx=context()
     home=page(ctx,'/')
-    assert home.locator('.tool-list li').count()==6
-    assert home.locator('.about-portrait img').count()==1
-    assert home.locator('.profile-portrait').count()==0
-    assert home.locator('iframe').count()==0
+    assert home.locator('.links a.link-card').count()==5 and home.locator('.link-card-soon').count()==1
+    assert home.locator('.link-card-featured[href="https://devercore.com/"]').count()==1
+    assert home.locator('#projects .project-card').count()==5
+    assert home.locator('a[href="https://wa.me/5549991185457"]').count()==1
+    assert home.locator('iframe, dialog').count()==0
     assert home.locator('.main-nav a[href="blog/"]').count()==1
     assert home.locator('footer').count()==0
-    for target in ['tools','projects','about']:
+    # On a phone the course link must be visible on the first screen.
+    home.set_viewport_size({'width':390,'height':844})
+    bottom=home.evaluate('document.querySelector(".links li:nth-child(5) .link-card").getBoundingClientRect().bottom')
+    assert bottom<844,('first five product cards must fit on a phone screen',bottom)
+    home.set_viewport_size({'width':1280,'height':900})
+    for target in ['projects','work','about']:
         home.locator(f'.main-nav a[href="#{target}"]').click()
         home.wait_for_function('(id)=>document.activeElement.id===id',arg=target)
-        geometry=home.evaluate('(id)=>({target:document.getElementById(id).getBoundingClientRect().top,header:document.querySelector(".site-header").getBoundingClientRect().bottom})',target)
-        assert geometry['target']>=geometry['header']-1,geometry
-    for project in ['market','rome','arena','radar']:
-        trigger=home.locator(f'[data-project-details="{project}"]')
-        trigger.click()
-        assert home.locator('#dialogCaseStudy dt').count()==3
-        assert home.locator('#dialogCaseStudy').inner_text().count('Em preparação')==(3 if project in ['market','rome'] else 0)
-        assert home.locator('[data-dialog-close]').evaluate('(el)=>el===document.activeElement')
-        home.keyboard.press('Escape');closed(home)
-        assert trigger.evaluate('(el)=>el===document.activeElement')
-    home.locator('[data-project-details="market"]').click()
-    audit(home,'project-dialog')
-    home.screenshot(path=str(OUT/'project-dialog.png'))
-    home.keyboard.press('Escape');closed(home)
-    home.locator('[data-video-trigger]').click()
-    assert home.locator('iframe').count()==1
-    assert 'youtube-nocookie.com' in home.locator('iframe').get_attribute('src')
-    home.locator('[data-video-close]').click()
-    assert home.locator('iframe').count()==0
+        top=home.evaluate('(id)=>document.getElementById(id).getBoundingClientRect().top',target)
+        assert top>=0,(target,top)
     home.locator('[data-lang-option="en"]').click()
     assert home.locator('html').get_attribute('lang')=='en'
-    assert home.locator('#tools-heading').inner_text()=='Tools I work with'
+    assert home.locator('#work-heading').inner_text()=='Work with me'
+    assert home.locator('.hub-role').inner_text()=='Game developer and teacher'
     home.reload(wait_until='networkidle')
     assert home.locator('html').get_attribute('lang')=='en'
     home.locator('[data-lang-option="pt"]').click()
@@ -198,7 +188,7 @@ with sync_playwright() as p:
     nojs=page(context(js=False),'/blog/')
     assert 'Ative o JavaScript' in nojs.locator('body').inner_text()
     nojs_home=page(context(js=False),'/')
-    assert nojs_home.locator('.project-card').count()==3
+    assert nojs_home.locator('.project-card').count()==5 and nojs_home.locator('a.link-card').count()==5
 
     loading=page(context(hang=True),'/blog/')
     assert loading.locator('#stateTitle').inner_text()=='Carregando publicações'
@@ -241,7 +231,7 @@ with sync_playwright() as p:
     for route in ['/saep/','/radar/','/exame/','/hub/','/robots.txt','/sitemap.xml']:
         assert ctx.request.get(BASE+route).status==200,route
     assert not errors, errors
-    report={'browser':browser.version,'axe':'4.14.0','viewports':[320,390,640,768,1024,1440], 'scenarios':['anchors','four project dialogs','opt-in video','PT/EN persistence','empty','list','pagination','category query','read failure and retry','published article','draft protection','invalid slug','safe Markdown/XSS','timeout','storage blocked','no JavaScript','CDN failure and reload recovery','cover URL validation','200% text','text spacing'], 'pageErrors':errors,'accessibility':findings}
+    report={'browser':browser.version,'axe':'4.14.0','viewports':[320,390,640,768,1024,1440], 'scenarios':['anchors','course link above the fold','PT/EN persistence','empty','list','pagination','category query','read failure and retry','published article','draft protection','invalid slug','safe Markdown/XSS','timeout','storage blocked','no JavaScript','CDN failure and reload recovery','cover URL validation','200% text','text spacing'], 'pageErrors':errors,'accessibility':findings}
     (OUT/'report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
     print(json.dumps(report,ensure_ascii=False,indent=2))
     browser.close()

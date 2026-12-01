@@ -1,7 +1,7 @@
 const STORAGE_KEY = 'joao-portfolio-language';
 const COMMON = {
-    pt: { skipLink: 'Ir para o conteúdo', navLabel: 'Navegação principal', navProjects: 'Projetos', navAbout: 'Sobre', navTools: 'Ferramentas', navBlog: 'Blog', languageLabel: 'Selecionar idioma', contact: 'Vamos conversar', socialLabel: 'Redes profissionais' },
-    en: { skipLink: 'Skip to content', navLabel: 'Main navigation', navProjects: 'Projects', navAbout: 'About', navTools: 'Tools', navBlog: 'Blog', languageLabel: 'Select language', contact: 'Let’s talk', socialLabel: 'Professional profiles' }
+    pt: { skipLink: 'Ir para o conteúdo', navLabel: 'Navegação principal', navProjects: 'Projetos', navWork: 'Trabalhe comigo', navAbout: 'Sobre', navBlog: 'Blog', languageLabel: 'Selecionar idioma', socialLabel: 'Redes' },
+    en: { skipLink: 'Skip to content', navLabel: 'Main navigation', navProjects: 'Projects', navWork: 'Work with me', navAbout: 'About', navBlog: 'Blog', languageLabel: 'Select language', socialLabel: 'Profiles' }
 };
 let language = 'pt';
 try {
@@ -75,11 +75,12 @@ let intent = null;
 let frame = null;
 function updateNavigation() {
     if (!navLinks.length || !sections.length) return;
-    let active = sections[0].id;
-    const line = (header?.getBoundingClientRect().bottom || 0) + 80;
+    // Nothing is highlighted above the first section (the link hub on the home page).
+    let active = null;
+    const line = Math.max(header?.getBoundingClientRect().bottom || 0, 0) + 120;
     for (const section of sections) if (section.getBoundingClientRect().top <= line) active = section.id;
     if (intent && window.scrollY > 8) active = intent;
-    if (window.scrollY <= 8) active = 'projects';
+    if (window.scrollY <= 8) active = null;
     navLinks.forEach((link) => {
         const selected = link.hash === `#${active}`;
         link.classList.toggle('active', selected);

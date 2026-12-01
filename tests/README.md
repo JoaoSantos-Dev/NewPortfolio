@@ -4,7 +4,7 @@ Os dados de exemplo existem somente dentro dos testes; não são importados pela
 
 ## Navegador
 
-Use Python 3 com `playwright==1.64.1` e um Chromium compatível. A auditoria usa `axe-core@4.14.0`. Instale ferramentas em um ambiente de desenvolvimento separado; a aplicação não exige Node, npm ou dependências de runtime.
+Use Python 3 com `playwright==1.64.1` e um Chromium compatível. A auditoria usa `axe-core@4.14.0`. Instale ferramentas em um ambiente de desenvolvimento separado; a aplicação não exige Node ou build. O editor carrega o Quill local incluído no repositório.
 
 ```bash
 python3 -m venv /tmp/portfolio-tests
@@ -39,4 +39,19 @@ npm install --prefix /tmp/portfolio-firestore-tests firebase-tools@14.24.0
   'python3 tests/firestore_rules_check.py'
 ```
 
-O script recusa hosts fora de localhost. Semeia documentos apenas no emulador, usando o bypass administrativo local, e verifica leitura publicada, negação de rascunhos/coleções privadas, necessidade de filtro e negação de criação, atualização e exclusão para clientes anônimos e autenticados. Nada é publicado ou alterado remotamente.
+O script recusa hosts fora de localhost. Semeia documentos apenas no emulador, usando o bypass administrativo local, e verifica leitura publicada, negação de rascunhos/coleções privadas, necessidade de filtro e negação de criação, atualização e exclusão para visitantes anônimos e contas sem autorização. Também valida criação/publicação/retirada do ar/exclusão por autor, revogação, esquema e proteção da lista de autores. Nada é publicado ou alterado remotamente.
+
+
+## Editor visual
+
+Com o mesmo servidor e ambiente Python:
+
+```bash
+/tmp/portfolio-tests/bin/python tests/editor_check.py \
+  --base-url http://127.0.0.1:4173 \
+  --axe /tmp/portfolio-a11y/node_modules/axe-core/axe.min.js
+```
+
+O teste usa o Quill real do repositório e substitui os SDKs de Auth/Firestore por módulos locais. Testa escrita e negrito; colagem de imagem, GIF e YouTube; inserção/edição de vídeo e legendas; rejeição de URL executável; prévia e leitura com o mesmo conteúdo; download do rascunho; login/autorização; salvar/publicar/atualizar/retirar do ar; falha de escrita; colisão de slug; revisão conflitante; recuperação após recarregar; PT/EN; storage bloqueado; telas de 320 a 1440 px; axe em estados do editor e do artigo. O pequeno vídeo em `fixtures/media-test.webm` foi gerado só para QA, sem áudio ou conteúdo de projetos, e nunca é usado pela aplicação.
+
+Artefatos: `/tmp/portfolio-editor-qa`. Os testes de interface não comprovam a configuração do projeto Firebase real; a autorização é verificada separadamente pelas regras executadas no emulador.

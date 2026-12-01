@@ -1,14 +1,47 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Queries must also constrain status == 'published'. Rules are not filters.
+    function isAuthor() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/blogAdmins/$(request.auth.uid))
+        && get(/databases/$(database)/documents/blogAdmins/$(request.auth.uid)).data.enabled == true;
+    }
+    function validPost() {
+      let p = request.resource.data;
+      return p.keys().hasAll(['title', 'slug', 'excerpt', 'content', 'contentFormat', 'contentDelta', 'coverImage', 'coverAlt', 'category', 'tags', 'language', 'status', 'publishedAt', 'createdAt', 'updatedAt'])
+        && p.keys().hasOnly(['title', 'slug', 'excerpt', 'content', 'contentFormat', 'contentDelta', 'coverImage', 'coverAlt', 'category', 'tags', 'language', 'status', 'publishedAt', 'createdAt', 'updatedAt'])
+        && p.title is string && p.title.size() > 0 && p.title.size() <= 180
+        && p.slug is string && p.slug.size() <= 120 && p.slug.matches('^[a-z0-9]+(-[a-z0-9]+)*$')
+        && p.excerpt is string && p.excerpt.size() <= 320
+        && p.content is string && p.content.size() <= 250000
+        && p.contentFormat == 'delta-v1' && p.contentDelta is map
+        && p.contentDelta.keys().hasOnly(['ops']) && p.contentDelta.ops is list && p.contentDelta.ops.size() <= 5000
+        && p.coverImage is string && p.coverImage.size() <= 4096
+        && p.coverAlt is string && p.coverAlt.size() <= 250
+        && p.category in ['gamedev', 'devlog', 'gameplay', 'ai', 'architecture']
+        && p.tags is list && p.tags.size() <= 12
+        && p.language in ['pt', 'en'] && p.status in ['draft', 'published']
+        && (p.status == 'draft' && (p.publishedAt == null || p.publishedAt is timestamp) || p.status == 'published' && p.publishedAt is timestamp)
+        && p.createdAt is timestamp && p.updatedAt == request.time;
+    }
     match /posts/{postId} {
-      allow get, list: if resource.data.status == 'published';
-      // Authors publish using Firebase Console / trusted IAM access, not the public site.
-      allow create, update, delete: if false;
+      // Public queries must constrain status == 'published'. Authentication alone grants no access.
+      allow get, list: if resource.data.status == 'published' || isAuthor();
+      allow create, update: if isAuthor() && validPost();
+      allow delete: if isAuthor();
     }
-    match /{document=**} {
-      allow read, write: if false;
+    match /blogAdmins/{uid} {
+      // Membership is provisioned once through the Console/IAM; clients cannot grant themselves access.
+      allow get: if request.auth != null && request.auth.uid == uid;
+      allow list, create, update, delete: if false;
     }
+    match /postSlugs/{slug} {
+      allow get: if isAuthor();
+      allow create, update: if isAuthor()
+        && request.resource.data.keys().hasOnly(['postId'])
+        && request.resource.data.postId is string && request.resource.data.postId.size() <= 128;
+      allow delete: if isAuthor();
+    }
+    match /{document=**} { allow read, write: if false; }
   }
 }

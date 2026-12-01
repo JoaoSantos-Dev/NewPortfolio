@@ -1,22 +1,18 @@
 /* Primitives: only this layer defines palette, scale and timing values. */
 :root {
-    color-scheme: dark;
-    --ink-950: #0e141c;
-    --ink-900: #141d28;
-    --ink-850: #192432;
-    --ink-800: #213143;
-    --ink-700: #2a4054;
-    --steel-600: #536c82;
-    --steel-500: #7492aa;
-    --steel-300: #b6c7d5;
-    --paper-100: #e9eff4;
-    --cyan-400: #79c8f5;
-    --cyan-200: #b6e3ff;
-    --olive-700: #496222;
-    --olive-600: #58772a;
-    --olive-400: #a3be71;
-    --olive-100: #edf6db;
-    --red-300: #ffb4a8;
+    color-scheme: light;
+    --white: #ffffff;
+    --mist-25: #f6f8fa;
+    --mist-50: #f4f7f9;
+    --mist-100: #e9eef2;
+    --mist-200: #dde4ea;
+    --slate-400: #8a96a3;
+    --slate-600: #55616e;
+    --slate-900: #1c2530;
+    --sea-50: #e7f2f4;
+    --sea-700: #0b6477;
+    --sea-800: #084d5c;
+    --red-700: #b42318;
     --space-1: .25rem;
     --space-2: .5rem;
     --space-3: .75rem;
@@ -35,49 +31,55 @@
     --font-2xl: 2rem;
     --font-3xl: 2.5rem;
     --font-body: Barlow, Arial, sans-serif;
-    --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+    --font-display: Barlow, Arial, sans-serif;
     --font-code: Consolas, 'Liberation Mono', monospace;
-    --radius-small: 2px;
+    --radius-small: 8px;
+    --radius-large: 14px;
+    --radius-full: 999px;
     --border-width: 1px;
     --duration-fast: 160ms;
     --duration-normal: 240ms;
     --ease-interface: cubic-bezier(.2, .7, .3, 1);
-    --content-width: 73.75rem;
+    --content-width: 68rem;
+    --reading-width: 42rem;
 }
-/* Semantic: the same theme is used by the portfolio and the blog. */
+/* Semantic: the same light theme is used by the portfolio and the blog. */
 :root {
-    --background: var(--ink-950);
-    --header: var(--ink-900);
-    --panel: var(--ink-850);
-    --panel-deep: var(--ink-900);
-    --panel-hover: var(--ink-800);
-    --text: var(--paper-100);
-    --muted: var(--steel-300);
-    --cyan: var(--cyan-400);
-    --link-hover: var(--cyan-200);
-    --line: var(--steel-600);
-    --line-hover: var(--steel-500);
-    --green: var(--olive-700);
-    --green-text: var(--olive-100);
-    --error: var(--red-300);
-    --backdrop: rgb(5 9 14 / 92%);
+    --background: var(--mist-25);
+    --header: var(--mist-25);
+    --surface: var(--white);
+    --panel: var(--mist-100);
+    --panel-deep: var(--mist-100);
+    --panel-hover: var(--mist-100);
+    --tint: var(--sea-50);
+    --text: var(--slate-900);
+    --muted: var(--slate-600);
+    --accent: var(--sea-700);
+    /* Historical name kept for the blog: it means "accent", not the colour cyan. */
+    --cyan: var(--accent);
+    --link-hover: var(--sea-800);
+    --line: var(--mist-200);
+    --line-hover: var(--slate-400);
+    --error: var(--red-700);
+    --backdrop: rgb(28 37 48 / 60%);
     --display: var(--font-display);
-    --section-gap: var(--space-10);
+    --section-gap: var(--space-16);
     --page-gutter: var(--space-10);
-    --header-height: 4.75rem;
+    --header-height: 4.5rem;
 }
-/* Component: shared states and dimensions. Breakpoints use the documented viewport scale. */
+/* Component: shared states and dimensions. */
 :root {
-    --button-bg: var(--green);
-    --button-bg-hover: var(--olive-600);
-    --button-border: var(--olive-400);
-    --button-text: var(--green-text);
+    --button-bg: var(--accent);
+    --button-bg-hover: var(--sea-800);
+    --button-border: var(--sea-800);
+    --button-text: var(--white);
     --control-height: 2.75rem;
     --card-bg: var(--panel);
     --card-border: var(--line);
     --card-padding: var(--space-5);
-    --focus-ring: var(--cyan);
+    --focus-ring: var(--accent);
+    --ink-700: var(--mist-200);
 }
 @media (max-width: 1100px) { :root { --page-gutter: var(--space-6); } }
-@media (max-width: 640px) { :root { --page-gutter: 1.125rem; --header-height: 6.5rem; --section-gap: var(--space-8); } }
+@media (max-width: 640px) { :root { --page-gutter: 1.25rem; --header-height: 6rem; --section-gap: var(--space-12); } }
 @media (prefers-reduced-motion: reduce) { :root { --duration-fast: 0ms; --duration-normal: 0ms; } }
